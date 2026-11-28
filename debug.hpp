@@ -14,6 +14,30 @@
 #include <set>
 #include <array>
 
+#include "structure/triple.hpp"
+
+template <typename T, typename U>
+std::ostream& operator<<(std::ostream& os, const std::pair<T, U>& p);
+
+template <typename T>
+std::ostream& operator<<(std::ostream& os, const std::vector<T>& vec);
+
+template <typename T, std::size_t N>
+std::ostream& operator<<(std::ostream& os, const std::array<T, N>& arr);
+
+template <typename T>
+std::ostream& operator<<(std::ostream& os, const std::set<T>& st);
+
+namespace haruilib {
+
+template <typename T, typename U, typename V>
+std::ostream& operator<<(std::ostream& os, const triple<T, U, V>& value) {
+  using ::operator<<;
+  return os << '(' << value.first << ", " << value.second << ", " << value.third << ')';
+}
+
+} // namespace haruilib
+
 
 template <typename T, typename U>
 std::ostream& operator<<(std::ostream& os, const std::pair<T, U>& p) {
