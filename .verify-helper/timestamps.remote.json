@@ -1,6 +1,7 @@
 {
 "example.test.cpp": "2026-10-17 23:49:45 +0900",
 "test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp": "2026-10-17 23:49:45 +0900",
+"test/unittest/unittest-triple.test.cpp": "2026-11-28 23:47:49 +0900",
 "test/verify/aoj-0560.test.cpp": "2026-10-17 23:49:45 +0900",
 "test/verify/aoj-0570.test.cpp": "2026-10-17 23:49:45 +0900",
 "test/verify/aoj-alds-1-14-b.test.cpp": "2026-10-17 23:49:45 +0900",
