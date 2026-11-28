@@ -21,7 +21,7 @@ data:
         \u30FC\u30BF\u5909\u63DB/\u30E1\u30D3\u30A6\u30B9\u5909\u63DB"
   - name: .
     pages:
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: debug.hpp
       title: debug.hpp
     - icon: ':warning:'
@@ -150,6 +150,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: structure/slide-window-aggregation.hpp
       title: Foldable Deque(Slide Window Aggregation)
+    - icon: ':heavy_check_mark:'
+      path: structure/triple.hpp
+      title: Triple
   - name: structure/segment-tree
     pages:
     - icon: ':warning:'
@@ -181,6 +184,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp
       title: test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/unittest-triple.test.cpp
+      title: test/unittest/unittest-triple.test.cpp
   - name: test/verify
     pages:
     - icon: ':heavy_check_mark:'

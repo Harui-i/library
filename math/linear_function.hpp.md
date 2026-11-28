@@ -48,9 +48,9 @@ data:
   timestamp: '2026-10-17 23:49:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/verify/yosupo-vertex-set-path-composite.test.cpp
   - test/verify/yosupo-deque-operate-all-composite.test.cpp
   - test/verify/yosupo-queue-operate-all-composite.test.cpp
+  - test/verify/yosupo-vertex-set-path-composite.test.cpp
 documentation_of: math/linear_function.hpp
 layout: document
 redirect_from:

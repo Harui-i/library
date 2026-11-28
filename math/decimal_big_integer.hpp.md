@@ -475,8 +475,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/math/yosupo-addition-of-big-integers.test.cpp
-  - test/verify/math/yosupo-multiplication-of-big-integers.test.cpp
   - test/verify/math/yosupo-division-of-big-integers.test.cpp
+  - test/verify/math/yosupo-multiplication-of-big-integers.test.cpp
 documentation_of: math/decimal_big_integer.hpp
 layout: document
 title: decimal_big_integer
