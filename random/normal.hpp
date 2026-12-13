@@ -1,6 +1,7 @@
 #ifndef HARUILIB_RANDOM_NORMAL_HPP
 #define HARUILIB_RANDOM_NORMAL_HPP
 
+#include <optional>
 #include "debug.hpp"
 
 namespace haruilib {
