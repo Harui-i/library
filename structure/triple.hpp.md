@@ -5,7 +5,16 @@ data:
   - icon: ':heavy_check_mark:'
     path: debug.hpp
     title: debug.hpp
+  - icon: ':heavy_check_mark:'
+    path: random/normal.hpp
+    title: random/normal.hpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/unittest-normal-distribution-accuracy.test.cpp
+    title: test/unittest/unittest-normal-distribution-accuracy.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/unittest-normal-distribution.test.cpp
+    title: test/unittest/unittest-normal-distribution.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/unittest-triple.test.cpp
     title: test/unittest/unittest-triple.test.cpp
@@ -80,10 +89,13 @@ data:
   path: structure/triple.hpp
   requiredBy:
   - debug.hpp
+  - random/normal.hpp
   timestamp: '2026-11-28 23:47:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/unittest-triple.test.cpp
+  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
+  - test/unittest/unittest-normal-distribution.test.cpp
 documentation_of: structure/triple.hpp
 layout: document
 title: Triple

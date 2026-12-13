@@ -124,6 +124,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: math/matrix/matrix.hpp
       title: "Matrix(\u884C\u5217)"
+  - name: random
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: random/normal.hpp
+      title: random/normal.hpp
   - name: string
     pages:
     - icon: ':heavy_check_mark:'
@@ -184,6 +189,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp
       title: test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/unittest-normal-distribution-accuracy.test.cpp
+      title: test/unittest/unittest-normal-distribution-accuracy.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/unittest-normal-distribution.test.cpp
+      title: test/unittest/unittest-normal-distribution.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/unittest/unittest-triple.test.cpp
       title: test/unittest/unittest-triple.test.cpp
