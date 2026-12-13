@@ -165,7 +165,7 @@ private:
     double u2 = double(rng()) / double(mt19937_64::max());
     double x = sqrt(AREA_R*AREA_R - 2.0 * log(1 - u1));
 
-    if (x * u2 <= AREA_R*AREA_R) return x;
+    if (x * u2 <= AREA_R) return x;
     else return std::nullopt;
   }
   
