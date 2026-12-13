@@ -44,4 +44,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         YUKICODER_TOKEN: ${{ secrets.YUKICODER_TOKEN }}
         GH_PAT: ${{ secrets.GH_PAT }}
-      run: scripts/verify.sh all --jobs 20 --timeout 3600
+      run: |
+        scripts/verify.sh all --jobs 20 --timeout 3600
+        # 速度テストは他のテストが終了してから直列で実行する。
+        scripts/verify.sh run --jobs 1 test/.benchmark/unittest-normal-distribution-speed.test.cpp
