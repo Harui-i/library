@@ -13,8 +13,6 @@ void test() {
   // ここにテストを書く
   haruilib::NormalDistribution nd(1.0, 2.0);
 
-  cout << setprecision(10) << fixed;
-  cout << "random variable sampled: " << nd.sample() << endl;
   dbg(haruilib::AREA_N);
   dbg(haruilib::AREA_R);
   dbg(haruilib::AREA_V);
