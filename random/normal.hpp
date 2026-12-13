@@ -53,22 +53,6 @@ constexpr double AREA_R = 3.6541528853;
 // v = rf(r) + \int_r^\infty f(x) dx
 // f(x) = exp(-x^2/2)
 constexpr double AREA_V = AREA_R * f(AREA_R) + sqrt(std::numbers::pi / 2.0) * (1.0 - erf(AREA_R / sqrt(2.0)));
-/*
-// x_iを求める
-constexpr double calc_x(int i) {
-  assert(0 <= i && i < AREA_N);
-  if (i == AREA_N -1) return AREA_R;
-  else {
-    double x_i_succ = calc_x(i+1);
-    double y_i = f(x_i_succ) + AREA_V / x_i_succ;
-    assert(y_i < 1.0);
-    double x_i = finv(y_i);;
-    assert(x_i < x_i_succ);
-    return x_i;
-  }
-}
-*/
-
 
 // Ziggurat法のブロックの境界の配列を計算する
 // コンパイル時に前計算をすることで圧倒的成長
@@ -118,9 +102,11 @@ private:
     assert(0 <= i && i < AREA_N);
     int is_neg = 1 & (u>>AREA_N_BITS); // 0なら正, 0でないなら負を表す
 
-    // u >> (AREA_N_BITS+1) : 64-AREA_N_BITS-1ビット乱数
-    // なのでそれを[0,1)にスケールする
-    double u_1 = double(u>>(AREA_N_BITS+1)) / double(mt19937_64::max()>>(AREA_N_BITS+1));
+    // [0,1)にスケールする
+    // doubleは[0,2^53)の整数は正確に表せるがそれより大きいと区別できないことがあるので
+    constexpr int available_bits = 64 - AREA_N_BITS - 1;
+    constexpr int uniform_bits = min(available_bits, 53);
+    double u_1 = double(u>>(64-uniform_bits)) / double(uint64_t{1} << uniform_bits);
     assert(0 <=u_1 && u_1 < 1.0);
     double u_abs = (i < AREA_N - 1 ? xs[i+1] : AREA_V / f(AREA_R)) * u_1; 
 
