@@ -142,7 +142,9 @@ private:
     else {
       //裾からの乱数生成
       // x >= AREA_Rの範囲の形の分布からサンプルする
-      return sample_tail();
+      double res_abs = sample_tail();
+      // 裾からの分布生成でもちゃ～んと符号を合わせる
+      return is_neg == 0 ? res_abs : -res_abs;
     }
     assert(false);
   }
