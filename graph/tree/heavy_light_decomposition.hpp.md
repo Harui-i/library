@@ -7,6 +7,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: test/verify/yosupo-lca.test.cpp
+    title: test/verify/yosupo-lca.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/verify/yosupo-vertex-add-path-sum.test.cpp
     title: test/verify/yosupo-vertex-add-path-sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -209,6 +212,7 @@ data:
   verifiedWith:
   - test/verify/yosupo-vertex-set-path-composite.test.cpp
   - test/verify/yosupo-vertex-add-subtree-sum.test.cpp
+  - test/verify/yosupo-lca.test.cpp
   - test/verify/yosupo-vertex-add-path-sum.test.cpp
 documentation_of: graph/tree/heavy_light_decomposition.hpp
 layout: document

@@ -19,6 +19,9 @@ data:
     path: test/verify/aoj-grl-1b.test.cpp
     title: test/verify/aoj-grl-1b.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/verify/yosupo-lca.test.cpp
+    title: test/verify/yosupo-lca.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/verify/yosupo-shortest-path.test.cpp
     title: test/verify/yosupo-shortest-path.test.cpp
   - icon: ':heavy_check_mark:'
@@ -87,6 +90,7 @@ data:
   - test/verify/yosupo-vertex-set-path-composite.test.cpp
   - test/verify/yosupo-vertex-add-subtree-sum.test.cpp
   - test/verify/aoj-grl-1b.test.cpp
+  - test/verify/yosupo-lca.test.cpp
   - test/verify/yosupo-vertex-add-path-sum.test.cpp
   - test/verify/yosupo-shortest-path.test.cpp
 documentation_of: graph/template.hpp

@@ -130,6 +130,9 @@ data:
     path: test/verify/yosupo-general-weighted-matching.test.cpp
     title: test/verify/yosupo-general-weighted-matching.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/verify/yosupo-lca.test.cpp
+    title: test/verify/yosupo-lca.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/verify/yosupo-point-add-range-sum.test.cpp
     title: test/verify/yosupo-point-add-range-sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -293,6 +296,7 @@ data:
   - test/verify/yosupo-vertex-add-subtree-sum.test.cpp
   - test/verify/yuki-372-itsautomatic.test.cpp
   - test/verify/aoj-grl-1b.test.cpp
+  - test/verify/yosupo-lca.test.cpp
   - test/verify/yosupo-vertex-add-path-sum.test.cpp
   - test/verify/convolution/yosupo-lcm-convolution.test.cpp
   - test/verify/convolution/yosupo-normal-convolution.test.cpp
