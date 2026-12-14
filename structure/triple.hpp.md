@@ -94,8 +94,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/unittest-triple.test.cpp
-  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
   - test/unittest/unittest-normal-distribution.test.cpp
+  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
 documentation_of: structure/triple.hpp
 layout: document
 title: Triple

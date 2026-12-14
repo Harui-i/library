@@ -245,8 +245,8 @@ data:
   timestamp: '2026-12-13 14:26:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
   - test/unittest/unittest-normal-distribution.test.cpp
+  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
 documentation_of: random/normal.hpp
 layout: document
 redirect_from:
