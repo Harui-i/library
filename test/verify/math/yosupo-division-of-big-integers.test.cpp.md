@@ -20,94 +20,96 @@ data:
   bundledCode: "#line 1 \"test/verify/math/yosupo-division-of-big-integers.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/division_of_big_integers\"\
     \n\n#line 1 \"template/template.hpp\"\n\n\n// https://harui-i.github.io/library/template/template.hpp.html\n\
-    \n#include <iostream>\n#include <cassert>\nusing namespace std;\nusing ll = long\
-    \ long;\ntemplate<class T> inline bool chmax(T& a, const T& b) {if (a<b) {a=b;\
-    \ return true;} return false;}\ntemplate<class T> inline bool chmin(T& a, const\
-    \ T& b) {if (b<a) {a=b; return true;} return false;}\nconst int INTINF = 1000001000;\n\
-    const int INTMAX = 2147483647;\nconst ll LLMAX = 9223372036854775807;\nconst ll\
-    \ LLINF = 1000000000000000000;\n\n\n#line 1 \"math/decimal_big_integer.hpp\"\n\
-    \n\n// https://harui-i.github.io/library/math/decimal_big_integer.hpp.html\n\n\
-    #include <algorithm>\n#line 7 \"math/decimal_big_integer.hpp\"\n#include <cctype>\n\
-    #include <cstdint>\n#include <iomanip>\n#line 11 \"math/decimal_big_integer.hpp\"\
-    \n#include <string>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
-    \nnamespace decimal_big_integer_internal {\n\ntemplate<int MOD, int G>\nstruct\
-    \ NTT {\n  static int mod_pow(int a, int e) {\n    long long r = 1, x = a;\n \
-    \   while(e > 0) {\n      if(e & 1) r = r * x % MOD;\n      x = x * x % MOD;\n\
-    \      e >>= 1;\n    }\n    return (int)r;\n  }\n\n  static void ntt(std::vector<int>&\
-    \ a, bool inverse) {\n    int n = (int)a.size();\n    for(int i=1, j=0; i<n; i++)\
-    \ {\n      int bit = n >> 1;\n      for(; j & bit; bit >>= 1) j ^= bit;\n    \
-    \  j ^= bit;\n      if(i < j) std::swap(a[i], a[j]);\n    }\n\n    for(int len=2;\
-    \ len<=n; len<<=1) {\n      int wlen = mod_pow(G, (MOD - 1) / len);\n      if(inverse)\
-    \ wlen = mod_pow(wlen, MOD - 2);\n      for(int i=0; i<n; i+=len) {\n        long\
-    \ long w = 1;\n        for(int j=0; j<len/2; j++) {\n          int u = a[i + j];\n\
-    \          int v = (int)(w * a[i + j + len / 2] % MOD);\n          int x = u +\
-    \ v; if(x >= MOD) x -= MOD;\n          int y = u - v; if(y < 0) y += MOD;\n  \
-    \        a[i + j] = x;\n          a[i + j + len / 2] = y;\n          w = w * wlen\
-    \ % MOD;\n        }\n      }\n    }\n\n    if(inverse) {\n      int inv_n = mod_pow(n,\
-    \ MOD - 2);\n      for(int& x: a) x = (int)((long long)x * inv_n % MOD);\n   \
-    \ }\n  }\n\n  static std::vector<int> convolution(const std::vector<int>& a, const\
-    \ std::vector<int>& b) {\n    if(a.empty() || b.empty()) return {};\n    int need\
-    \ = (int)a.size() + (int)b.size() - 1;\n    int n = 1;\n    while(n < need) n\
-    \ <<= 1;\n    std::vector<int> fa(a.begin(), a.end()), fb(b.begin(), b.end());\n\
-    \    fa.resize(n);\n    fb.resize(n);\n    ntt(fa, false);\n    ntt(fb, false);\n\
-    \    for(int i=0; i<n; i++) fa[i] = (int)((long long)fa[i] * fb[i] % MOD);\n \
-    \   ntt(fa, true);\n    fa.resize(need);\n    return fa;\n  }\n};\n\ninline long\
-    \ long crt3(int x1, int x2, int x3) {\n  static constexpr long long m1 = 998244353LL;\n\
-    \  static constexpr long long m2 = 1004535809LL;\n  static constexpr long long\
-    \ m3 = 469762049LL;\n  static const long long inv_m1_mod_m2 = NTT<1004535809,\
-    \ 3>::mod_pow((int)(m1 % m2), (int)m2 - 2);\n  static const long long inv_m1m2_mod_m3\
-    \ =\n      NTT<469762049, 3>::mod_pow((int)((__int128)m1 * m2 % m3), (int)m3 -\
-    \ 2);\n\n  long long t2 = (x2 - x1) % m2;\n  if(t2 < 0) t2 += m2;\n  t2 = t2 *\
-    \ inv_m1_mod_m2 % m2;\n\n  long long cur_m3 = (x1 % m3 + (__int128)(m1 % m3) *\
-    \ (t2 % m3)) % m3;\n  long long t3 = (x3 - cur_m3) % m3;\n  if(t3 < 0) t3 += m3;\n\
-    \  t3 = t3 * inv_m1m2_mod_m3 % m3;\n\n  __int128 res = x1 + (__int128)m1 * t2\
-    \ + (__int128)m1 * m2 * t3;\n  return (long long)res;\n}\n\n} // namespace decimal_big_integer_internal\n\
-    \nstruct DecimalBigInteger {\n  using i128 = __int128;\n  static constexpr long\
-    \ long base = 1000000000000000000LL;\n  static constexpr int base_digits = 18;\n\
-    \  std::vector<long long> a;\n  int sign = 1;\n\n  DecimalBigInteger() = default;\n\
-    \  DecimalBigInteger(long long v) { *this = v; }\n  DecimalBigInteger(const std::string&\
-    \ s) { read(s); }\n\n  DecimalBigInteger& operator=(long long v) {\n    sign =\
-    \ v < 0 ? -1 : 1;\n    unsigned long long x = v < 0 ? (unsigned long long)(-(v\
-    \ + 1)) + 1 : (unsigned long long)v;\n    a.clear();\n    while(x > 0) {\n   \
-    \   a.push_back((long long)(x % base));\n      x /= base;\n    }\n    trim();\n\
-    \    return *this;\n  }\n\n  bool is_zero() const { return a.empty(); }\n\n  DecimalBigInteger&\
-    \ trim() {\n    while(!a.empty() && a.back() == 0) a.pop_back();\n    if(a.empty())\
-    \ sign = 1;\n    return *this;\n  }\n\n  DecimalBigInteger abs() const {\n   \
-    \ DecimalBigInteger res = *this;\n    res.sign = 1;\n    return res;\n  }\n\n\
-    \  void read(const std::string& s) {\n    sign = 1;\n    a.clear();\n    int pos\
-    \ = 0;\n    while(pos < (int)s.size() && std::isspace((unsigned char)s[pos]))\
-    \ pos++;\n    if(pos < (int)s.size() && (s[pos] == '-' || s[pos] == '+')) {\n\
-    \      if(s[pos] == '-') sign = -1;\n      pos++;\n    }\n    int end = pos;\n\
-    \    while(end < (int)s.size() && std::isdigit((unsigned char)s[end])) end++;\n\
-    \    for(int i=end; i>pos; i-=base_digits) {\n      int l = std::max(pos, i -\
-    \ base_digits);\n      long long x = 0;\n      for(int j=l; j<i; j++) x = x *\
-    \ 10 + (s[j] - '0');\n      a.push_back(x);\n    }\n    trim();\n  }\n\n  std::string\
-    \ to_string() const {\n    if(a.empty()) return \"0\";\n    std::string s = sign\
-    \ < 0 ? \"-\" : \"\";\n    s += std::to_string(a.back());\n    for(int i=(int)a.size()-2;\
-    \ i>=0; i--) {\n      std::string t = std::to_string(a[i]);\n      s += std::string(base_digits\
-    \ - (int)t.size(), '0') + t;\n    }\n    return s;\n  }\n\n  static int abs_compare(const\
-    \ DecimalBigInteger& x, const DecimalBigInteger& y) {\n    if(x.a.size() != y.a.size())\
-    \ return x.a.size() < y.a.size() ? -1 : 1;\n    for(int i=(int)x.a.size()-1; i>=0;\
-    \ i--) {\n      if(x.a[i] != y.a[i]) return x.a[i] < y.a[i] ? -1 : 1;\n    }\n\
-    \    return 0;\n  }\n\n  friend bool operator<(const DecimalBigInteger& x, const\
-    \ DecimalBigInteger& y) {\n    if(x.sign != y.sign) return x.sign < y.sign;\n\
-    \    int cmp = abs_compare(x, y);\n    return x.sign == 1 ? cmp < 0 : cmp > 0;\n\
-    \  }\n  friend bool operator==(const DecimalBigInteger& x, const DecimalBigInteger&\
-    \ y) {\n    return x.sign == y.sign && x.a == y.a;\n  }\n  friend bool operator!=(const\
-    \ DecimalBigInteger& x, const DecimalBigInteger& y) { return !(x == y); }\n  friend\
-    \ bool operator>(const DecimalBigInteger& x, const DecimalBigInteger& y) { return\
-    \ y < x; }\n  friend bool operator<=(const DecimalBigInteger& x, const DecimalBigInteger&\
-    \ y) { return !(y < x); }\n  friend bool operator>=(const DecimalBigInteger& x,\
-    \ const DecimalBigInteger& y) { return !(x < y); }\n\n  DecimalBigInteger operator-()\
-    \ const {\n    DecimalBigInteger res = *this;\n    if(!res.is_zero()) res.sign\
-    \ = -res.sign;\n    return res;\n  }\n\n  friend DecimalBigInteger operator+(DecimalBigInteger\
-    \ x, const DecimalBigInteger& y) {\n    if(x.sign == y.sign) {\n      int carry\
-    \ = 0;\n      for(size_t i=0; i<std::max(x.a.size(), y.a.size()) || carry; i++)\
-    \ {\n        if(i == x.a.size()) x.a.push_back(0);\n        long long cur = (long\
-    \ long)x.a[i] + carry + (i < y.a.size() ? y.a[i] : 0);\n        carry = cur >=\
-    \ base;\n        if(carry) cur -= base;\n        x.a[i] = cur;\n      }\n    \
-    \  return x;\n    }\n    return x - (-y);\n  }\n\n  friend DecimalBigInteger operator-(DecimalBigInteger\
-    \ x, const DecimalBigInteger& y) {\n    if(y.is_zero()) return x;\n    if(x.sign\
+    \n#include <iostream>\n#include <cassert>\n\nnamespace haruilib {\n\nusing ll\
+    \ = long long;\ntemplate<class T, class U> inline bool chmax(T& a, const U& b)\
+    \ {if (a<b) {a=b; return true;} return false;}\ntemplate<class T, class U> inline\
+    \ bool chmin(T& a, const U& b) {if (b<a) {a=b; return true;} return false;}\n\
+    constexpr int INTINF = 1000001000;\nconstexpr int INTMAX = 2147483647;\nconstexpr\
+    \ ll LLMAX = 9223372036854775807LL;\nconstexpr ll LLINF = 1000000000000000000LL;\n\
+    \n} // namespace haruilib\n\n\n#line 1 \"math/decimal_big_integer.hpp\"\n\n\n\
+    // https://harui-i.github.io/library/math/decimal_big_integer.hpp.html\n\n#include\
+    \ <algorithm>\n#line 7 \"math/decimal_big_integer.hpp\"\n#include <cctype>\n#include\
+    \ <cstdint>\n#include <iomanip>\n#line 11 \"math/decimal_big_integer.hpp\"\n#include\
+    \ <string>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ haruilib {\n\nnamespace decimal_big_integer_internal {\n\ntemplate<int MOD,\
+    \ int G>\nstruct NTT {\n  static int mod_pow(int a, int e) {\n    long long r\
+    \ = 1, x = a;\n    while(e > 0) {\n      if(e & 1) r = r * x % MOD;\n      x =\
+    \ x * x % MOD;\n      e >>= 1;\n    }\n    return (int)r;\n  }\n\n  static void\
+    \ ntt(std::vector<int>& a, bool inverse) {\n    int n = (int)a.size();\n    for(int\
+    \ i=1, j=0; i<n; i++) {\n      int bit = n >> 1;\n      for(; j & bit; bit >>=\
+    \ 1) j ^= bit;\n      j ^= bit;\n      if(i < j) std::swap(a[i], a[j]);\n    }\n\
+    \n    for(int len=2; len<=n; len<<=1) {\n      int wlen = mod_pow(G, (MOD - 1)\
+    \ / len);\n      if(inverse) wlen = mod_pow(wlen, MOD - 2);\n      for(int i=0;\
+    \ i<n; i+=len) {\n        long long w = 1;\n        for(int j=0; j<len/2; j++)\
+    \ {\n          int u = a[i + j];\n          int v = (int)(w * a[i + j + len /\
+    \ 2] % MOD);\n          int x = u + v; if(x >= MOD) x -= MOD;\n          int y\
+    \ = u - v; if(y < 0) y += MOD;\n          a[i + j] = x;\n          a[i + j + len\
+    \ / 2] = y;\n          w = w * wlen % MOD;\n        }\n      }\n    }\n\n    if(inverse)\
+    \ {\n      int inv_n = mod_pow(n, MOD - 2);\n      for(int& x: a) x = (int)((long\
+    \ long)x * inv_n % MOD);\n    }\n  }\n\n  static std::vector<int> convolution(const\
+    \ std::vector<int>& a, const std::vector<int>& b) {\n    if(a.empty() || b.empty())\
+    \ return {};\n    int need = (int)a.size() + (int)b.size() - 1;\n    int n = 1;\n\
+    \    while(n < need) n <<= 1;\n    std::vector<int> fa(a.begin(), a.end()), fb(b.begin(),\
+    \ b.end());\n    fa.resize(n);\n    fb.resize(n);\n    ntt(fa, false);\n    ntt(fb,\
+    \ false);\n    for(int i=0; i<n; i++) fa[i] = (int)((long long)fa[i] * fb[i] %\
+    \ MOD);\n    ntt(fa, true);\n    fa.resize(need);\n    return fa;\n  }\n};\n\n\
+    inline long long crt3(int x1, int x2, int x3) {\n  static constexpr long long\
+    \ m1 = 998244353LL;\n  static constexpr long long m2 = 1004535809LL;\n  static\
+    \ constexpr long long m3 = 469762049LL;\n  static const long long inv_m1_mod_m2\
+    \ = NTT<1004535809, 3>::mod_pow((int)(m1 % m2), (int)m2 - 2);\n  static const\
+    \ long long inv_m1m2_mod_m3 =\n      NTT<469762049, 3>::mod_pow((int)((__int128)m1\
+    \ * m2 % m3), (int)m3 - 2);\n\n  long long t2 = (x2 - x1) % m2;\n  if(t2 < 0)\
+    \ t2 += m2;\n  t2 = t2 * inv_m1_mod_m2 % m2;\n\n  long long cur_m3 = (x1 % m3\
+    \ + (__int128)(m1 % m3) * (t2 % m3)) % m3;\n  long long t3 = (x3 - cur_m3) % m3;\n\
+    \  if(t3 < 0) t3 += m3;\n  t3 = t3 * inv_m1m2_mod_m3 % m3;\n\n  __int128 res =\
+    \ x1 + (__int128)m1 * t2 + (__int128)m1 * m2 * t3;\n  return (long long)res;\n\
+    }\n\n} // namespace decimal_big_integer_internal\n\nstruct DecimalBigInteger {\n\
+    \  using i128 = __int128;\n  static constexpr long long base = 1000000000000000000LL;\n\
+    \  static constexpr int base_digits = 18;\n  std::vector<long long> a;\n  int\
+    \ sign = 1;\n\n  DecimalBigInteger() = default;\n  DecimalBigInteger(long long\
+    \ v) { *this = v; }\n  DecimalBigInteger(const std::string& s) { read(s); }\n\n\
+    \  DecimalBigInteger& operator=(long long v) {\n    sign = v < 0 ? -1 : 1;\n \
+    \   unsigned long long x = v < 0 ? (unsigned long long)(-(v + 1)) + 1 : (unsigned\
+    \ long long)v;\n    a.clear();\n    while(x > 0) {\n      a.push_back((long long)(x\
+    \ % base));\n      x /= base;\n    }\n    trim();\n    return *this;\n  }\n\n\
+    \  bool is_zero() const { return a.empty(); }\n\n  DecimalBigInteger& trim() {\n\
+    \    while(!a.empty() && a.back() == 0) a.pop_back();\n    if(a.empty()) sign\
+    \ = 1;\n    return *this;\n  }\n\n  DecimalBigInteger abs() const {\n    DecimalBigInteger\
+    \ res = *this;\n    res.sign = 1;\n    return res;\n  }\n\n  void read(const std::string&\
+    \ s) {\n    sign = 1;\n    a.clear();\n    int pos = 0;\n    while(pos < (int)s.size()\
+    \ && std::isspace((unsigned char)s[pos])) pos++;\n    if(pos < (int)s.size() &&\
+    \ (s[pos] == '-' || s[pos] == '+')) {\n      if(s[pos] == '-') sign = -1;\n  \
+    \    pos++;\n    }\n    int end = pos;\n    while(end < (int)s.size() && std::isdigit((unsigned\
+    \ char)s[end])) end++;\n    for(int i=end; i>pos; i-=base_digits) {\n      int\
+    \ l = std::max(pos, i - base_digits);\n      long long x = 0;\n      for(int j=l;\
+    \ j<i; j++) x = x * 10 + (s[j] - '0');\n      a.push_back(x);\n    }\n    trim();\n\
+    \  }\n\n  std::string to_string() const {\n    if(a.empty()) return \"0\";\n \
+    \   std::string s = sign < 0 ? \"-\" : \"\";\n    s += std::to_string(a.back());\n\
+    \    for(int i=(int)a.size()-2; i>=0; i--) {\n      std::string t = std::to_string(a[i]);\n\
+    \      s += std::string(base_digits - (int)t.size(), '0') + t;\n    }\n    return\
+    \ s;\n  }\n\n  static int abs_compare(const DecimalBigInteger& x, const DecimalBigInteger&\
+    \ y) {\n    if(x.a.size() != y.a.size()) return x.a.size() < y.a.size() ? -1 :\
+    \ 1;\n    for(int i=(int)x.a.size()-1; i>=0; i--) {\n      if(x.a[i] != y.a[i])\
+    \ return x.a[i] < y.a[i] ? -1 : 1;\n    }\n    return 0;\n  }\n\n  friend bool\
+    \ operator<(const DecimalBigInteger& x, const DecimalBigInteger& y) {\n    if(x.sign\
+    \ != y.sign) return x.sign < y.sign;\n    int cmp = abs_compare(x, y);\n    return\
+    \ x.sign == 1 ? cmp < 0 : cmp > 0;\n  }\n  friend bool operator==(const DecimalBigInteger&\
+    \ x, const DecimalBigInteger& y) {\n    return x.sign == y.sign && x.a == y.a;\n\
+    \  }\n  friend bool operator!=(const DecimalBigInteger& x, const DecimalBigInteger&\
+    \ y) { return !(x == y); }\n  friend bool operator>(const DecimalBigInteger& x,\
+    \ const DecimalBigInteger& y) { return y < x; }\n  friend bool operator<=(const\
+    \ DecimalBigInteger& x, const DecimalBigInteger& y) { return !(y < x); }\n  friend\
+    \ bool operator>=(const DecimalBigInteger& x, const DecimalBigInteger& y) { return\
+    \ !(x < y); }\n\n  DecimalBigInteger operator-() const {\n    DecimalBigInteger\
+    \ res = *this;\n    if(!res.is_zero()) res.sign = -res.sign;\n    return res;\n\
+    \  }\n\n  friend DecimalBigInteger operator+(DecimalBigInteger x, const DecimalBigInteger&\
+    \ y) {\n    if(x.sign == y.sign) {\n      int carry = 0;\n      for(size_t i=0;\
+    \ i<std::max(x.a.size(), y.a.size()) || carry; i++) {\n        if(i == x.a.size())\
+    \ x.a.push_back(0);\n        long long cur = (long long)x.a[i] + carry + (i <\
+    \ y.a.size() ? y.a[i] : 0);\n        carry = cur >= base;\n        if(carry) cur\
+    \ -= base;\n        x.a[i] = cur;\n      }\n      return x;\n    }\n    return\
+    \ x - (-y);\n  }\n\n  friend DecimalBigInteger operator-(DecimalBigInteger x,\
+    \ const DecimalBigInteger& y) {\n    if(y.is_zero()) return x;\n    if(x.sign\
     \ == y.sign) {\n      if(abs_compare(x, y) >= 0) {\n        int carry = 0;\n \
     \       for(size_t i=0; i<y.a.size() || carry; i++) {\n          long long cur\
     \ = (long long)x.a[i] - carry - (i < y.a.size() ? y.a[i] : 0);\n          carry\
@@ -249,22 +251,24 @@ data:
     \ std::istream& operator>>(std::istream& is, DecimalBigInteger& v) {\n    std::string\
     \ s;\n    is >> s;\n    v.read(s);\n    return is;\n  }\n  friend std::ostream&\
     \ operator<<(std::ostream& os, const DecimalBigInteger& v) {\n    return os <<\
-    \ v.to_string();\n  }\n};\n\n\n#line 5 \"test/verify/math/yosupo-division-of-big-integers.test.cpp\"\
-    \n\nint main() {\n  ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);\n\n  int\
-    \ T; cin >> T;\n  while(T--) {\n    DecimalBigInteger a, b;\n    cin >> a >> b;\n\
-    \    auto [q, r] = divmod(a, b);\n    cout << q << ' ' << r << '\\n';\n  }\n}\n"
+    \ v.to_string();\n  }\n};\n\n} // namespace haruilib\n\n\n#line 5 \"test/verify/math/yosupo-division-of-big-integers.test.cpp\"\
+    \nusing namespace std;\nusing namespace haruilib;\n\nint main() {\n  ios::sync_with_stdio(0);\
+    \ cin.tie(0); cout.tie(0);\n\n  int T; cin >> T;\n  while(T--) {\n    DecimalBigInteger\
+    \ a, b;\n    cin >> a >> b;\n    auto [q, r] = divmod(a, b);\n    cout << q <<\
+    \ ' ' << r << '\\n';\n  }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/division_of_big_integers\"\
     \n\n#include \"template/template.hpp\"\n#include \"math/decimal_big_integer.hpp\"\
-    \n\nint main() {\n  ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);\n\n  int\
-    \ T; cin >> T;\n  while(T--) {\n    DecimalBigInteger a, b;\n    cin >> a >> b;\n\
-    \    auto [q, r] = divmod(a, b);\n    cout << q << ' ' << r << '\\n';\n  }\n}\n"
+    \nusing namespace std;\nusing namespace haruilib;\n\nint main() {\n  ios::sync_with_stdio(0);\
+    \ cin.tie(0); cout.tie(0);\n\n  int T; cin >> T;\n  while(T--) {\n    DecimalBigInteger\
+    \ a, b;\n    cin >> a >> b;\n    auto [q, r] = divmod(a, b);\n    cout << q <<\
+    \ ' ' << r << '\\n';\n  }\n}\n"
   dependsOn:
   - template/template.hpp
   - math/decimal_big_integer.hpp
   isVerificationFile: true
   path: test/verify/math/yosupo-division-of-big-integers.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/verify/math/yosupo-division-of-big-integers.test.cpp

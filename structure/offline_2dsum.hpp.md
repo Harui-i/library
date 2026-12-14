@@ -18,23 +18,24 @@ data:
   bundledCode: "#line 1 \"structure/offline_2dsum.hpp\"\n\n\n// https://harui-i.github.io/library/structure/offline_2dsum.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <vector>\n#line 1 \"structure/fenwick_tree.hpp\"\
     \n\n\n// https://harui-i.github.io/library/structure/fenwick_tree.hpp.html\n\n\
-    #line 7 \"structure/fenwick_tree.hpp\"\n\ntemplate <class T> struct FenwickTree\
-    \ {\n  FenwickTree(): _n(0) {}\n  explicit FenwickTree(int n): _n(n), data(n)\
-    \ {}\n\n  // point add\n  void add(int p, T x) {\n    assert(0 <= p && p < _n);\n\
-    \    p++;\n    while (p <= _n) {\n      data[p-1] += T(x);\n      p += p & -p;\n\
-    \    }\n  } \n\n  T sum(int l, int r) {\n    assert(0 <= l && l <= r && r <= _n);\n\
-    \    return sum(r) - sum(l);\n  }\n\nprivate:\n  int _n;\n  std::vector<T> data;\n\
-    \  T sum(int r) {\n    T ret(0);\n    while (r > 0) {\n      ret += data[r-1];\n\
-    \      r -= r & -r;\n    }\n\n    return ret;\n  }\n};\n\n\n#line 9 \"structure/offline_2dsum.hpp\"\
-    \n\ntemplate <class T, class W> struct offline_2dsum {\n  struct Point {\n   \
-    \ T x, y;\n    W w;\n  };\n  struct Query {\n    T l, r, d, u;\n  };\n\n  void\
-    \ add_point(T x, T y, W w) {\n    points.push_back({x, y, w});\n  }\n\n  void\
-    \ add_query(T l, T r, T d, T u) {\n    assert(l <= r && d <= u);\n    queries.push_back({l,\
-    \ r, d, u});\n  }\n\n  std::vector<W> solve() {\n    int n = points.size();\n\
-    \    int q = queries.size();\n    std::vector<W> res(q, 0);\n\n    std::vector<T>\
-    \ ys;\n    ys.reserve(n);\n    for (auto& p : points) ys.push_back(p.y);\n   \
-    \ std::sort(ys.begin(), ys.end());\n    ys.erase(std::unique(ys.begin(), ys.end()),\
-    \ ys.end());\n\n    auto get_y = [&](T y) {\n      return std::lower_bound(ys.begin(),\
+    #line 7 \"structure/fenwick_tree.hpp\"\n\nnamespace haruilib {\n\ntemplate <class\
+    \ T> struct FenwickTree {\n  FenwickTree(): _n(0) {}\n  explicit FenwickTree(int\
+    \ n): _n(n), data(n) {}\n\n  // point add\n  void add(int p, T x) {\n    assert(0\
+    \ <= p && p < _n);\n    p++;\n    while (p <= _n) {\n      data[p-1] += T(x);\n\
+    \      p += p & -p;\n    }\n  } \n\n  T sum(int l, int r) {\n    assert(0 <= l\
+    \ && l <= r && r <= _n);\n    return sum(r) - sum(l);\n  }\n\nprivate:\n  int\
+    \ _n;\n  std::vector<T> data;\n  T sum(int r) {\n    T ret(0);\n    while (r >\
+    \ 0) {\n      ret += data[r-1];\n      r -= r & -r;\n    }\n\n    return ret;\n\
+    \  }\n};\n\n} // namespace haruilib\n\n\n#line 9 \"structure/offline_2dsum.hpp\"\
+    \n\nnamespace haruilib {\n\ntemplate <class T, class W> struct offline_2dsum {\n\
+    \  struct Point {\n    T x, y;\n    W w;\n  };\n  struct Query {\n    T l, r,\
+    \ d, u;\n  };\n\n  void add_point(T x, T y, W w) {\n    points.push_back({x, y,\
+    \ w});\n  }\n\n  void add_query(T l, T r, T d, T u) {\n    assert(l <= r && d\
+    \ <= u);\n    queries.push_back({l, r, d, u});\n  }\n\n  std::vector<W> solve()\
+    \ {\n    int n = points.size();\n    int q = queries.size();\n    std::vector<W>\
+    \ res(q, 0);\n\n    std::vector<T> ys;\n    ys.reserve(n);\n    for (auto& p :\
+    \ points) ys.push_back(p.y);\n    std::sort(ys.begin(), ys.end());\n    ys.erase(std::unique(ys.begin(),\
+    \ ys.end()), ys.end());\n\n    auto get_y = [&](T y) {\n      return std::lower_bound(ys.begin(),\
     \ ys.end(), y) - ys.begin();\n    };\n\n    struct Event {\n      T x;\n     \
     \ int d, u;\n      int id;\n      int type; // -1 for l, 1 for r\n      bool operator<(const\
     \ Event& other) const {\n        if (x != other.x) return x < other.x;\n     \
@@ -49,19 +50,19 @@ data:
     \ {\n      while (pi < n && points[pi].x < e.x) {\n        ft.add(get_y(points[pi].y),\
     \ points[pi].w);\n        pi++;\n      }\n      res[e.id] += (W)e.type * ft.sum(e.d,\
     \ e.u);\n    }\n\n    return res;\n  }\n\nprivate:\n  std::vector<Point> points;\n\
-    \  std::vector<Query> queries;\n};\n\n\n"
+    \  std::vector<Query> queries;\n};\n\n} // namespace haruilib\n\n\n"
   code: "#ifndef HARUILIB_STRUCTURE_OFFLINE_2DSUM_HPP\n#define HARUILIB_STRUCTURE_OFFLINE_2DSUM_HPP\n\
     // https://harui-i.github.io/library/structure/offline_2dsum.hpp.html\n\n#include\
     \ <algorithm>\n#include <cassert>\n#include <vector>\n#include \"structure/fenwick_tree.hpp\"\
-    \n\ntemplate <class T, class W> struct offline_2dsum {\n  struct Point {\n   \
-    \ T x, y;\n    W w;\n  };\n  struct Query {\n    T l, r, d, u;\n  };\n\n  void\
-    \ add_point(T x, T y, W w) {\n    points.push_back({x, y, w});\n  }\n\n  void\
-    \ add_query(T l, T r, T d, T u) {\n    assert(l <= r && d <= u);\n    queries.push_back({l,\
-    \ r, d, u});\n  }\n\n  std::vector<W> solve() {\n    int n = points.size();\n\
-    \    int q = queries.size();\n    std::vector<W> res(q, 0);\n\n    std::vector<T>\
-    \ ys;\n    ys.reserve(n);\n    for (auto& p : points) ys.push_back(p.y);\n   \
-    \ std::sort(ys.begin(), ys.end());\n    ys.erase(std::unique(ys.begin(), ys.end()),\
-    \ ys.end());\n\n    auto get_y = [&](T y) {\n      return std::lower_bound(ys.begin(),\
+    \n\nnamespace haruilib {\n\ntemplate <class T, class W> struct offline_2dsum {\n\
+    \  struct Point {\n    T x, y;\n    W w;\n  };\n  struct Query {\n    T l, r,\
+    \ d, u;\n  };\n\n  void add_point(T x, T y, W w) {\n    points.push_back({x, y,\
+    \ w});\n  }\n\n  void add_query(T l, T r, T d, T u) {\n    assert(l <= r && d\
+    \ <= u);\n    queries.push_back({l, r, d, u});\n  }\n\n  std::vector<W> solve()\
+    \ {\n    int n = points.size();\n    int q = queries.size();\n    std::vector<W>\
+    \ res(q, 0);\n\n    std::vector<T> ys;\n    ys.reserve(n);\n    for (auto& p :\
+    \ points) ys.push_back(p.y);\n    std::sort(ys.begin(), ys.end());\n    ys.erase(std::unique(ys.begin(),\
+    \ ys.end()), ys.end());\n\n    auto get_y = [&](T y) {\n      return std::lower_bound(ys.begin(),\
     \ ys.end(), y) - ys.begin();\n    };\n\n    struct Event {\n      T x;\n     \
     \ int d, u;\n      int id;\n      int type; // -1 for l, 1 for r\n      bool operator<(const\
     \ Event& other) const {\n        if (x != other.x) return x < other.x;\n     \
@@ -76,13 +77,13 @@ data:
     \ {\n      while (pi < n && points[pi].x < e.x) {\n        ft.add(get_y(points[pi].y),\
     \ points[pi].w);\n        pi++;\n      }\n      res[e.id] += (W)e.type * ft.sum(e.d,\
     \ e.u);\n    }\n\n    return res;\n  }\n\nprivate:\n  std::vector<Point> points;\n\
-    \  std::vector<Query> queries;\n};\n\n#endif // HARUILIB_STRUCTURE_OFFLINE_2DSUM_HPP\n"
+    \  std::vector<Query> queries;\n};\n\n} // namespace haruilib\n\n#endif // HARUILIB_STRUCTURE_OFFLINE_2DSUM_HPP\n"
   dependsOn:
   - structure/fenwick_tree.hpp
   isVerificationFile: false
   path: structure/offline_2dsum.hpp
   requiredBy: []
-  timestamp: '2026-11-03 12:09:05+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/structure/yosupo-rectangle-sum.test.cpp

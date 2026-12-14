@@ -2,10 +2,10 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: formal-power-series/formal-power-series.hpp
+    path: formal_power_series/formal_power_series.hpp
     title: "Formal Power Series (\u5F62\u5F0F\u7684\u3079\u304D\u7D1A\u6570)"
   - icon: ':heavy_check_mark:'
-    path: formal-power-series/fps-sparse.hpp
+    path: formal_power_series/fps_sparse.hpp
     title: "fps-sparse(\u758E\u306A\u5834\u5408\u306E\u9AD8\u901F\u5316)"
   - icon: ':heavy_check_mark:'
     path: math/external_gcd.hpp
@@ -20,58 +20,61 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://harui-i.github.io/library/formal-power-series/fps-naive.hpp.html
-  bundledCode: "#line 1 \"formal-power-series/fps-naive.hpp\"\n\n\n// https://harui-i.github.io/library/formal-power-series/fps-naive.hpp.html\n\
-    \n#line 1 \"formal-power-series/formal-power-series.hpp\"\n\n\n// https://harui-i.github.io/library/formal-power-series/formal-power-series.hpp.html\n\
-    \n#include <algorithm>\n#include <iostream>\n#include <vector>\n\n#line 1 \"math/modint.hpp\"\
-    \n\n\n// https://harui-i.github.io/library/math/modint.hpp.html\n\n#line 1 \"\
-    math/external_gcd.hpp\"\n\n\n// https://harui-i.github.io/library/math/external_gcd.hpp.html\n\
-    \n#include <tuple>\n\n// g,x,y\ntemplate<typename T>\nconstexpr std::tuple<T,\
-    \ T, T> extendedGCD(T a, T b) {\n    T x0 = 1, y0 = 0, x1 = 0, y1 = 1;\n    while\
-    \ (b != 0) {\n        T q = a / b;\n        T r = a % b;\n        a = b;\n   \
-    \     b = r;\n        \n        T xTemp = x0 - q * x1;\n        x0 = x1;\n   \
-    \     x1 = xTemp;\n        \n        T yTemp = y0 - q * y1;\n        y0 = y1;\n\
-    \        y1 = yTemp;\n    }\n    return {a, x0, y0};\n}\n\n#line 6 \"math/modint.hpp\"\
-    \n#include <type_traits>\n#include <cassert>\n\nlong long mod_pow_ll(long long\
-    \ x, long long n, long long mod) {\n    long long ret = 1;\n    while (n > 0)\
-    \ {\n        if (n & 1) ret = (__int128)ret * x % mod;\n        x = (__int128)x\
-    \ * x % mod;\n        n >>= 1;\n    }\n    return ret;\n}\n\n// x^2 = a (mod p)\
-    \ \u3068\u306A\u308B x \u3092\u8FD4\u3059\u3002\u5B58\u5728\u3057\u306A\u3044\u5834\
-    \u5408\u306F -1\u3002\n// p \u306F\u7D20\u6570\u3067\u3042\u308B\u3053\u3068\u3092\
-    \u4EEE\u5B9A\u3059\u308B\u3002\nlong long mod_sqrt(long long a, long long p) {\n\
-    \    a %= p;\n    if (a < 0) a += p;\n    if (a == 0) return 0;\n    if (p ==\
-    \ 2) return a;\n    if (mod_pow_ll(a, (p - 1) / 2, p) != 1) return -1;\n    if\
-    \ (p % 4 == 3) return mod_pow_ll(a, (p + 1) / 4, p);\n\n    long long q = p -\
-    \ 1;\n    int s = 0;\n    while ((q & 1) == 0) {\n        q >>= 1;\n        s++;\n\
-    \    }\n\n    long long z = 2;\n    while (mod_pow_ll(z, (p - 1) / 2, p) != p\
-    \ - 1) z++;\n\n    long long c = mod_pow_ll(z, q, p);\n    long long x = mod_pow_ll(a,\
-    \ (q + 1) / 2, p);\n    long long t = mod_pow_ll(a, q, p);\n    int m = s;\n\n\
-    \    while (t != 1) {\n        int i = 1;\n        long long tt = (__int128)t\
-    \ * t % p;\n        while (tt != 1) {\n            tt = (__int128)tt * tt % p;\n\
-    \            i++;\n        }\n        long long b = c;\n        for (int j = 0;\
-    \ j < m - i - 1; j++) b = (__int128)b * b % p;\n        x = (__int128)x * b %\
-    \ p;\n        c = (__int128)b * b % p;\n        t = (__int128)t * c % p;\n   \
-    \     m = i;\n    }\n\n    return x;\n}\n\ntemplate<int MOD, typename T = int>\n\
-    struct static_modint {\n    T value;\n\n    constexpr explicit static_modint()\
-    \ : value(0) {}\n\n    static constexpr int mod() { return MOD; }\n\n    constexpr\
-    \ static_modint(long long v) {\n        if constexpr (std::is_same<T, double>::value)\
-    \ {\n            value = double(v);\n        }\n        else {\n            value\
-    \ = int(((v % MOD) + MOD) % MOD);\n        }\n    }\n\n    constexpr static_modint&\
-    \ operator+=(const static_modint& other) {\n        if constexpr (std::is_same<T,\
-    \ double>::value) {\n            value += other.value;\n        }\n        else\
-    \ {\n            if ((value += other.value) >= MOD) value -= MOD;\n        }\n\
-    \        return *this;\n    }\n\n    constexpr static_modint& operator-=(const\
+    - https://harui-i.github.io/library/formal_power_series/fps_naive.hpp.html
+  bundledCode: "#line 1 \"formal_power_series/fps_naive.hpp\"\n\n\n// https://harui-i.github.io/library/formal_power_series/fps_naive.hpp.html\n\
+    \n#include <cassert>\n#include <vector>\n\n#line 1 \"formal_power_series/formal_power_series.hpp\"\
+    \n\n\n// https://harui-i.github.io/library/formal_power_series/formal_power_series.hpp.html\n\
+    \n#include <algorithm>\n#line 7 \"formal_power_series/formal_power_series.hpp\"\
+    \n#include <iostream>\n#line 9 \"formal_power_series/formal_power_series.hpp\"\
+    \n\n#line 1 \"math/modint.hpp\"\n\n\n// https://harui-i.github.io/library/math/modint.hpp.html\n\
+    \n#line 1 \"math/external_gcd.hpp\"\n\n\n// https://harui-i.github.io/library/math/external_gcd.hpp.html\n\
+    \n#include <tuple>\n\nnamespace haruilib {\n\n// g,x,y\ntemplate<typename T>\n\
+    constexpr std::tuple<T, T, T> extendedGCD(T a, T b) {\n    T x0 = 1, y0 = 0, x1\
+    \ = 0, y1 = 1;\n    while (b != 0) {\n        T q = a / b;\n        T r = a %\
+    \ b;\n        a = b;\n        b = r;\n        \n        T xTemp = x0 - q * x1;\n\
+    \        x0 = x1;\n        x1 = xTemp;\n        \n        T yTemp = y0 - q * y1;\n\
+    \        y0 = y1;\n        y1 = yTemp;\n    }\n    return {a, x0, y0};\n}\n\n\
+    } // namespace haruilib\n\n\n#line 9 \"math/modint.hpp\"\n#include <type_traits>\n\
+    \nnamespace haruilib {\n\nlong long mod_pow_ll(long long x, long long n, long\
+    \ long mod) {\n    long long ret = 1;\n    while (n > 0) {\n        if (n & 1)\
+    \ ret = (__int128)ret * x % mod;\n        x = (__int128)x * x % mod;\n       \
+    \ n >>= 1;\n    }\n    return ret;\n}\n\n// x^2 = a (mod p) \u3068\u306A\u308B\
+    \ x \u3092\u8FD4\u3059\u3002\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F -1\u3002\
+    \n// p \u306F\u7D20\u6570\u3067\u3042\u308B\u3053\u3068\u3092\u4EEE\u5B9A\u3059\
+    \u308B\u3002\nlong long mod_sqrt(long long a, long long p) {\n    a %= p;\n  \
+    \  if (a < 0) a += p;\n    if (a == 0) return 0;\n    if (p == 2) return a;\n\
+    \    if (mod_pow_ll(a, (p - 1) / 2, p) != 1) return -1;\n    if (p % 4 == 3) return\
+    \ mod_pow_ll(a, (p + 1) / 4, p);\n\n    long long q = p - 1;\n    int s = 0;\n\
+    \    while ((q & 1) == 0) {\n        q >>= 1;\n        s++;\n    }\n\n    long\
+    \ long z = 2;\n    while (mod_pow_ll(z, (p - 1) / 2, p) != p - 1) z++;\n\n   \
+    \ long long c = mod_pow_ll(z, q, p);\n    long long x = mod_pow_ll(a, (q + 1)\
+    \ / 2, p);\n    long long t = mod_pow_ll(a, q, p);\n    int m = s;\n\n    while\
+    \ (t != 1) {\n        int i = 1;\n        long long tt = (__int128)t * t % p;\n\
+    \        while (tt != 1) {\n            tt = (__int128)tt * tt % p;\n        \
+    \    i++;\n        }\n        long long b = c;\n        for (int j = 0; j < m\
+    \ - i - 1; j++) b = (__int128)b * b % p;\n        x = (__int128)x * b % p;\n \
+    \       c = (__int128)b * b % p;\n        t = (__int128)t * c % p;\n        m\
+    \ = i;\n    }\n\n    return x;\n}\n\ntemplate<int MOD, typename T = int>\nstruct\
+    \ static_modint {\n    T value;\n\n    constexpr explicit static_modint() : value(0)\
+    \ {}\n\n    static constexpr int mod() { return MOD; }\n\n    constexpr static_modint(long\
+    \ long v) {\n        if constexpr (std::is_same<T, double>::value) {\n       \
+    \     value = double(v);\n        }\n        else {\n            value = int(((v\
+    \ % MOD) + MOD) % MOD);\n        }\n    }\n\n    constexpr static_modint& operator+=(const\
     \ static_modint& other) {\n        if constexpr (std::is_same<T, double>::value)\
-    \ {\n            value -= other.value;\n        }\n        else {\n          \
-    \  if ((value -= other.value) < 0) value += MOD;\n        }\n        return *this;\n\
-    \    }\n\n    constexpr static_modint& operator*=(const static_modint& other)\
-    \ {\n        if constexpr (std::is_same<T, double>::value) {\n            value\
-    \ *= other.value;\n        }\n        else {\n            value = int((long long)value\
-    \ * other.value % MOD);\n        }\n        return *this;\n    }\n\n    constexpr\
-    \ static_modint operator+(const static_modint& other) const {\n        return\
-    \ static_modint(*this) += other;\n    }\n\n    constexpr static_modint operator-(const\
-    \ static_modint& other) const {\n        return static_modint(*this) -= other;\n\
-    \    }\n\n    constexpr static_modint operator-() const {\n        return static_modint(0)\
+    \ {\n            value += other.value;\n        }\n        else {\n          \
+    \  if ((value += other.value) >= MOD) value -= MOD;\n        }\n        return\
+    \ *this;\n    }\n\n    constexpr static_modint& operator-=(const static_modint&\
+    \ other) {\n        if constexpr (std::is_same<T, double>::value) {\n        \
+    \    value -= other.value;\n        }\n        else {\n            if ((value\
+    \ -= other.value) < 0) value += MOD;\n        }\n        return *this;\n    }\n\
+    \n    constexpr static_modint& operator*=(const static_modint& other) {\n    \
+    \    if constexpr (std::is_same<T, double>::value) {\n            value *= other.value;\n\
+    \        }\n        else {\n            value = int((long long)value * other.value\
+    \ % MOD);\n        }\n        return *this;\n    }\n\n    constexpr static_modint\
+    \ operator+(const static_modint& other) const {\n        return static_modint(*this)\
+    \ += other;\n    }\n\n    constexpr static_modint operator-(const static_modint&\
+    \ other) const {\n        return static_modint(*this) -= other;\n    }\n\n   \
+    \ constexpr static_modint operator-() const {\n        return static_modint(0)\
     \ - *this;\n    }\n\n    constexpr static_modint operator*(const static_modint&\
     \ other) const {\n        return static_modint(*this) *= other;\n    }\n\n   \
     \ constexpr static_modint pow(long long exp) const {\n        static_modint base\
@@ -100,16 +103,16 @@ data:
     \ = static_modint(x);\n        return is;\n    }\n};\n\ntemplate <int mod>\nusing\
     \ modint = static_modint<mod>;\nusing doublemodint = static_modint<59, double>;\n\
     using modint998244353 = modint<998244353>;\nusing modint1000000007 = modint<1000000007>;\n\
-    \n\n#line 10 \"formal-power-series/formal-power-series.hpp\"\n\ntemplate <typename\
-    \ mint>\nstruct FPS {\n  std::vector<mint> _vec;\n\n  constexpr int lg2(int N)\
-    \ const {\n    int ret = 0;\n    if (N > 0) ret = 31 - __builtin_clz(N);\n   \
-    \ if ((1LL << ret) < N) ret++;\n    return ret;\n  }\n\n  // \u30CA\u30A4\u30FC\
-    \u30D6\u306A\u30CB\u30E5\u30FC\u30C8\u30F3\u6CD5\u3067\u306E\u9006\u5143\u8A08\
-    \u7B97\n  FPS inv_naive(int deg) const {\n    assert(_vec[0] != mint(0));  //\
-    \ \u3055\u3042\u3089\u3056\u308C\u3070\u3001\u9006\u5143\u306E\u3066\u3072\u304E\
-    \u3044\u304D\u306B\u3053\u305D\u3042\u3089\u3056\u308C\u3002\n    if (deg == -1)\
-    \ deg = this->size();\n    FPS g(1);\n    g._vec[0] = mint(_vec[0]).inv();\n \
-    \   // g_{n+1} = 2 * g_n - f * (g_n)^2\n    for (int d = 1; d < deg; d <<= 1)\
+    \n} // namespace haruilib\n\n\n#line 11 \"formal_power_series/formal_power_series.hpp\"\
+    \n\nnamespace haruilib {\n\ntemplate <typename mint>\nstruct FPS {\n  std::vector<mint>\
+    \ _vec;\n\n  constexpr int lg2(int N) const {\n    int ret = 0;\n    if (N > 0)\
+    \ ret = 31 - __builtin_clz(N);\n    if ((1LL << ret) < N) ret++;\n    return ret;\n\
+    \  }\n\n  // \u30CA\u30A4\u30FC\u30D6\u306A\u30CB\u30E5\u30FC\u30C8\u30F3\u6CD5\
+    \u3067\u306E\u9006\u5143\u8A08\u7B97\n  FPS inv_naive(int deg) const {\n    assert(_vec[0]\
+    \ != mint(0));  // \u3055\u3042\u3089\u3056\u308C\u3070\u3001\u9006\u5143\u306E\
+    \u3066\u3072\u304E\u3044\u304D\u306B\u3053\u305D\u3042\u3089\u3056\u308C\u3002\
+    \n    if (deg == -1) deg = this->size();\n    FPS g(1);\n    g._vec[0] = mint(_vec[0]).inv();\n\
+    \    // g_{n+1} = 2 * g_n - f * (g_n)^2\n    for (int d = 1; d < deg; d <<= 1)\
     \ {\n      FPS g_twice = g * mint(2);\n      FPS fgg = (*this).pre(d * 2) * g\
     \ * g;\n\n      g = g_twice - fgg;\n      g.resize(d * 2);\n    }\n\n    return\
     \ g.pre(deg);\n  }\n\n  //*/\n\n  FPS log(int deg = -1) const {\n    assert(_vec[0]\
@@ -215,46 +218,47 @@ data:
     \u308C\u3068\u3082\u7573\u307F\u8FBC\u307F\u3092$O(N^2)$\u3067\u59A5\u5354\u3059\
     \u308B\u306E\u304B\u306A\u3069\u306B\u3088\u3063\u3066\u7570\u306A\u308B\n  virtual\
     \ FPS inv(int deg = -1) const;\n  virtual FPS mul_sparse(const FPS& g, int deg\
-    \ = -1) const;  // fps-sparse.hpp\u3067\u5B9F\u88C5\u3057\u305F\u308A\n  virtual\
-    \ FPS inv_sparse(int deg) const;                     // fps-sparse.hpp\u3067\u5B9F\
+    \ = -1) const;  // fps_sparse.hpp\u3067\u5B9F\u88C5\u3057\u305F\u308A\n  virtual\
+    \ FPS inv_sparse(int deg) const;                     // fps_sparse.hpp\u3067\u5B9F\
     \u88C5\u3057\u305F\u308A\n  virtual FPS exp_sparse(int deg) const;           \
-    \          // fps-sparse.hpp\u3067\u5B9F\u88C5\u3057\u305F\u308A\n  virtual FPS\
-    \ log_sparse(int deg) const;                     // fps-sparse.hpp\u3067\u5B9F\
+    \          // fps_sparse.hpp\u3067\u5B9F\u88C5\u3057\u305F\u308A\n  virtual FPS\
+    \ log_sparse(int deg) const;                     // fps_sparse.hpp\u3067\u5B9F\
     \u88C5\u3057\u305F\u308A\n  virtual FPS pow_sparse(long long k, int deg) const;\
-    \        // fps-sparse.hpp\u3067\u5B9F\u88C5\u3057\u305F\u308A\n\n  virtual void\
+    \        // fps_sparse.hpp\u3067\u5B9F\u88C5\u3057\u305F\u308A\n\n  virtual void\
     \ next_inv(FPS& g_d) const;\n  virtual void CooleyTukeyNTT998244353(std::vector<mint>&\
     \ a, bool is_reverse) const;\n  //  virtual FPS exp(int deg=-1) const;\n  virtual\
     \ std::vector<mint> multiply(const std::vector<mint>& a, const std::vector<mint>&\
-    \ b);\n};\n\n#line 1 \"formal-power-series/fps-sparse.hpp\"\n\n\n// https://harui-i.github.io/library/formal-power-series/fps-sparse.hpp.html\n\
-    \n#line 7 \"formal-power-series/fps-sparse.hpp\"\n\n// forward decl to avoid circular\
-    \ include: formal-power-series.hpp includes this file\ntemplate <typename mint>\n\
-    struct FPS;\n\n// FPS\u306E\u975E\u30BC\u30ED\u306A\u9805\u3092\u96C6\u3081\u305F\
-    vector<pair<int,mint>>\u3092\u8FD4\u3059\ntemplate <typename mint>\nstd::vector<std::pair<int,\
-    \ mint>> get_nonzeros(const FPS<mint>& f) {\n  std::vector<std::pair<int, mint>>\
-    \ ret;\n  for (int i = 0; i < f.size(); i++) {\n    if (f[i] != mint(0)) ret.emplace_back(i,\
-    \ f[i]);\n  }\n  return ret;\n}\n\n// \u2193--- inverse of sparse fps ---\u2193\
-    \n// calculate inverse of f(sparse)\n// deg : -1 + ( maximum degree of g )\ntemplate\
-    \ <typename mint>\nFPS<mint> inv_sparse(const std::vector<std::pair<int, mint>>&\
-    \ f, int deg) {\n  assert(deg >= 0);\n  for (int i = 0; i < (int)f.size() - 1;\
-    \ i++) assert(f[i].first < f[i + 1].first);\n  assert(f[0].first == 0 && f[0].second\
-    \ != mint(0));\n\n  mint f0inv = f[0].second.inv();\n  std::vector<mint> g(deg);\n\
-    \  g[0] = f0inv;\n  for (int i = 0; i < deg - 1; i++) {\n    for (std::pair<int,\
+    \ b);\n};\n\n} // namespace haruilib\n\n#line 1 \"formal_power_series/fps_sparse.hpp\"\
+    \n\n\n// https://harui-i.github.io/library/formal_power_series/fps_sparse.hpp.html\n\
+    \n#line 6 \"formal_power_series/fps_sparse.hpp\"\n#include <utility>\n#line 8\
+    \ \"formal_power_series/fps_sparse.hpp\"\n\n#line 10 \"formal_power_series/fps_sparse.hpp\"\
+    \n\nnamespace haruilib {\n\n// FPS\u306E\u975E\u30BC\u30ED\u306A\u9805\u3092\u96C6\
+    \u3081\u305Fvector<pair<int,mint>>\u3092\u8FD4\u3059\ntemplate <typename mint>\n\
+    std::vector<std::pair<int, mint>> get_nonzeros(const FPS<mint>& f) {\n  std::vector<std::pair<int,\
+    \ mint>> ret;\n  for (int i = 0; i < f.size(); i++) {\n    if (f[i] != mint(0))\
+    \ ret.emplace_back(i, f[i]);\n  }\n  return ret;\n}\n\n// \u2193--- inverse of\
+    \ sparse fps ---\u2193\n// calculate inverse of f(sparse)\n// deg : -1 + ( maximum\
+    \ degree of g )\ntemplate <typename mint>\nFPS<mint> inv_sparse(const std::vector<std::pair<int,\
+    \ mint>>& f, int deg) {\n  assert(deg >= 0);\n  for (int i = 0; i < (int)f.size()\
+    \ - 1; i++) assert(f[i].first < f[i + 1].first);\n  assert(f[0].first == 0 &&\
+    \ f[0].second != mint(0));\n\n  mint f0inv = f[0].second.inv();\n  std::vector<mint>\
+    \ g(deg);\n  g[0] = f0inv;\n  for (int i = 0; i < deg - 1; i++) {\n    for (std::pair<int,\
     \ mint> pim : f) {\n      if (i + 1 - pim.first >= 0)\n        g[i + 1] -= pim.second\
     \ * g[i + 1 - pim.first];\n      else\n        continue;\n    }\n    g[i + 1]\
     \ *= f0inv;\n  }\n\n  return g;\n}\n\ntemplate <typename mint>\nFPS<mint> inv_sparse(const\
     \ FPS<mint>& f, int deg) {\n  return inv_sparse(get_nonzeros(f), deg);\n}\n\n\
     template <typename mint>\nFPS<mint> FPS<mint>::inv_sparse(int deg) const {\n \
-    \ return ::inv_sparse(*this, deg);\n}\n\n// \u2191--- inverse of sparse fps ----\u2191\
-    \n\n// exp(f)\u306Edeg\u6B21\u672A\u6E80\u306E\u90E8\u5206\u3092\u6C42\u3081\u308B\
-    \u3002\n// F := exp(f) = F_0 + F_1 x + F_2 x^2 + ... \u3068\u3059\u308B\u3002\n\
-    // F' = F * f' \u306A\u306E\u3067\n// F_1 + 2F_2 x + 3F_3 x^3 + ... = f' F.\n\
-    // 0\u4EE5\u4E0A\u306E\u6574\u6570i\u306B\u3064\u3044\u3066\u3001i\u6B21\u306E\
-    \u9805\u306B\u6CE8\u76EE\u3059\u308B\u3068\u3001\n// (i+1) * F_{i+1} = [x^i] (f'\
-    \ * F)\n// \u3068\u308F\u304B\u308B\u3002F\u306F0,1,...,i\u6B21\u307E\u3067\u308F\
-    \u304B\u3063\u3066\u308C\u3070F_{i+1}\u3082\u308F\u304B\u308B\u3068\u3044\u3046\
-    \u3053\u3068\u306B\u306A\u308B\u3002f'\u306F\u30B9\u30D1\u30FC\u30B9\u3060\u304B\
-    \u3089F_{i+1}\u306F\u305F\u304B\u3060\u304BK\u56DE\u306E\u8A08\u7B97\u3067\u6C42\
-    \u3081\u3089\u308C\u308B.\n\ntemplate <typename mint>\nFPS<mint> exp_sparse(const\
+    \ return haruilib::inv_sparse(*this, deg);\n}\n\n// \u2191--- inverse of sparse\
+    \ fps ----\u2191\n\n// exp(f)\u306Edeg\u6B21\u672A\u6E80\u306E\u90E8\u5206\u3092\
+    \u6C42\u3081\u308B\u3002\n// F := exp(f) = F_0 + F_1 x + F_2 x^2 + ... \u3068\u3059\
+    \u308B\u3002\n// F' = F * f' \u306A\u306E\u3067\n// F_1 + 2F_2 x + 3F_3 x^3 +\
+    \ ... = f' F.\n// 0\u4EE5\u4E0A\u306E\u6574\u6570i\u306B\u3064\u3044\u3066\u3001\
+    i\u6B21\u306E\u9805\u306B\u6CE8\u76EE\u3059\u308B\u3068\u3001\n// (i+1) * F_{i+1}\
+    \ = [x^i] (f' * F)\n// \u3068\u308F\u304B\u308B\u3002F\u306F0,1,...,i\u6B21\u307E\
+    \u3067\u308F\u304B\u3063\u3066\u308C\u3070F_{i+1}\u3082\u308F\u304B\u308B\u3068\
+    \u3044\u3046\u3053\u3068\u306B\u306A\u308B\u3002f'\u306F\u30B9\u30D1\u30FC\u30B9\
+    \u3060\u304B\u3089F_{i+1}\u306F\u305F\u304B\u3060\u304BK\u56DE\u306E\u8A08\u7B97\
+    \u3067\u6C42\u3081\u3089\u308C\u308B.\n\ntemplate <typename mint>\nFPS<mint> exp_sparse(const\
     \ FPS<mint>& f, int deg) {\n  FPS<mint> F(deg);\n  F[0] = mint(1);\n\n  std::vector<std::pair<int,\
     \ mint>> nonzero_fdiff = get_nonzeros(f.diff());\n\n  for (int i = 0; i + 1 <\
     \ deg; i++) {\n    // F[i+1]\u3092\u6C42\u3081\u308B\n    // (i+1) * F_{i+1} =\
@@ -263,13 +267,13 @@ data:
     \u3066\u3044\u304F\n      if (i - a < 0) continue;\n      assert(i - a >= 0);\n\
     \      assert(i + 1 > i - a);\n      F[i + 1] += pim.second * F[i - a];\n    }\n\
     \    F[i + 1] /= mint(i + 1);\n  }\n  return F;\n}\n\ntemplate <typename mint>\n\
-    FPS<mint> FPS<mint>::exp_sparse(int deg) const {\n  return ::exp_sparse(*this,\
+    FPS<mint> FPS<mint>::exp_sparse(int deg) const {\n  return haruilib::exp_sparse(*this,\
     \ deg);\n}\n\ntemplate <typename mint>\nFPS<mint> log_sparse(const FPS<mint>&\
     \ f, int deg) {\n  FPS<mint> f_inv = inv_sparse(f, deg);\n  return multiply_sparse(f_inv,\
     \ f.diff(), deg).integral().pre(deg);\n}\n\ntemplate <typename mint>\nFPS<mint>\
-    \ FPS<mint>::log_sparse(int deg) const {\n  return ::log_sparse(*this, deg);\n\
-    }\n\n// g := f ^ k\n// g' = k * f^{k-1} * f'\n// fg' = k * f^k * f'\n// fg' =\
-    \ k * g * f'\n\ntemplate <typename mint>\nFPS<mint> pow_sparse(const FPS<mint>&\
+    \ FPS<mint>::log_sparse(int deg) const {\n  return haruilib::log_sparse(*this,\
+    \ deg);\n}\n\n// g := f ^ k\n// g' = k * f^{k-1} * f'\n// fg' = k * f^k * f'\n\
+    // fg' = k * g * f'\n\ntemplate <typename mint>\nFPS<mint> pow_sparse(const FPS<mint>&\
     \ f, long long k, int deg) {\n  if (k == 0) {\n    FPS ret = {mint(1)};\n    ret.resize(deg);\n\
     \    return ret;\n  }\n\n  if (f[0] == mint(0)) {\n    int mindeg = 0;\n    while\
     \ (mindeg < deg && f[mindeg] == mint(0)) mindeg++;\n\n    // (x^{mindeg})^k =\
@@ -305,73 +309,75 @@ data:
     \ * mint(i+1-j) * f[i+1-j];\n    // for (int j=1; j<=i; j++) sum -= f[j] * mint(i+1-j)\
     \ * g[i+1-j];\n\n    g[i + 1] = sum / f[0] / mint(i + 1);\n  }\n\n  return g;\n\
     }\n\ntemplate <typename mint>\nFPS<mint> FPS<mint>::pow_sparse(long long k, int\
-    \ deg) const {\n  return ::pow_sparse(*this, k, deg);\n}\n\n// tabun baggute masu.\n\
+    \ deg) const {\n  return haruilib::pow_sparse(*this, k, deg);\n}\n\n// tabun baggute\
+    \ masu.\ntemplate <typename mint>\nFPS<mint> multiply_sparse(const FPS<mint>&\
+    \ f, const std::vector<std::pair<int, mint>>& g, int deg = -1) {\n  if (deg ==\
+    \ -1) deg = f.size() - 1 + g.back().first + 1;\n\n  FPS<mint> ret(deg);\n  for\
+    \ (std::pair<int, mint> pim : g) {\n    assert(pim.second != 0);\n    if (pim.second\
+    \ == 0) continue;\n\n    for (int i = 0; i < f.size(); i++) {\n      if (i + pim.first\
+    \ >= ret.size()) continue;\n      if (f[i] != mint(0) && pim.second != mint(0))\
+    \ ret[i + pim.first] += pim.second * f[i];\n    }\n  }\n\n  return ret;\n}\n\n\
     template <typename mint>\nFPS<mint> multiply_sparse(const FPS<mint>& f, const\
-    \ std::vector<std::pair<int, mint>>& g, int deg = -1) {\n  if (deg == -1) deg\
-    \ = f.size() - 1 + g.back().first + 1;\n\n  FPS<mint> ret(deg);\n  for (std::pair<int,\
-    \ mint> pim : g) {\n    assert(pim.second != 0);\n    if (pim.second == 0) continue;\n\
-    \n    for (int i = 0; i < f.size(); i++) {\n      if (i + pim.first >= ret.size())\
-    \ continue;\n      if (f[i] != mint(0) && pim.second != mint(0)) ret[i + pim.first]\
-    \ += pim.second * f[i];\n    }\n  }\n\n  return ret;\n}\n\ntemplate <typename\
-    \ mint>\nFPS<mint> multiply_sparse(const FPS<mint>& f, const FPS<mint>& g, int\
-    \ deg = -1) {\n  std::vector<std::pair<int, mint>> vpmi;\n\n  for (int i = 0;\
-    \ i < g.size(); i++)\n    if (g[i] != mint(0)) vpmi.emplace_back(i, g[i]);\n\n\
-    \  return multiply_sparse(f, vpmi, deg);\n}\n\ntemplate <typename mint>\nFPS<mint>\
-    \ FPS<mint>::mul_sparse(const FPS<mint>& g, int deg) const {\n  return multiply_sparse(*this,\
-    \ g, deg);\n}\n\n\n#line 338 \"formal-power-series/formal-power-series.hpp\"\n\
-    \n\n#line 6 \"formal-power-series/fps-naive.hpp\"\n\ntemplate<typename mint>\n\
-    std::vector<mint> FPS<mint>::multiply(const std::vector<mint>& a, const std::vector<mint>&\
-    \ b) {\n  if (a.size() == 0 || b.size() == 0) return std::vector<mint>();\n  vector<mint>\
-    \ ret(a.size() + b.size() - 1);\n  for(int i=0; i<int(a.size()); i++) {\n    for(int\
-    \ j=0; j<int(b.size()); j++) {\n      ret[i+j] += a[i] * b[j];\n    }\n  }\n\n\
-    \  return ret;\n}\n\n// TODO: \u30CA\u30A4\u30FC\u30D6\u306A\u7B46\u7B97\u306E\
-    \u307B\u3046\u304C\u5B9A\u6570\u500D\u304C(\u305F\u3076\u3093)\u826F\u3044\u306E\
-    \u3067\u305D\u308C\u306B\u3059\u308B\u3079\u304D\n// \u3068\u308A\u3042\u3048\u305A\
-    \u306FNewton\u6CD5\u306E\u307B\u3046\u304C\u5B9F\u88C5\u304C\u697D\u306A\u306E\
-    \u3067\u305D\u308C\u3067\u3084\u308B\ntemplate <typename mint>\nvoid FPS<mint>::next_inv(FPS<mint>&\
-    \ g) const {\n\n  int d = g.size();\n  FPS<mint> g_2d = (mint(2) * g  - (*this)\
-    \ * g * g).pre(2*d);\n  g = g_2d;\n}\n\n\ntemplate <typename mint>\nFPS<mint>\
-    \ FPS<mint>::inv(int deg) const {\n  assert(_vec[0] != mint(0));\n  if (deg ==\
-    \ -1) deg = size();\n  FPS g(1);\n  g._vec[0] = mint(_vec[0]).inv();\n\n  for\
-    \ (int d = 1; d < deg; d <<= 1) {\n    next_inv(g);\n  }\n\n  return g.pre(deg);\n\
-    }\n\ntemplate<typename mint> \nvoid FPS<mint>::CooleyTukeyNTT998244353([[maybe_unused]]\
-    \ std::vector<mint>& a, [[maybe_unused]] bool is_reverse) const {\n  assert(false);\n\
-    \  return;\n}\n\n"
-  code: "#ifndef HARUILIB_FORMAL_POWER_SERIES_NAIVE_FPS_HPP\n#define HARUILIB_FORMAL_POWER_SERIES_NAIVE_FPS_HPP\n\
-    // https://harui-i.github.io/library/formal-power-series/fps-naive.hpp.html\n\n\
-    #include \"formal-power-series/formal-power-series.hpp\"\n\ntemplate<typename\
-    \ mint>\nstd::vector<mint> FPS<mint>::multiply(const std::vector<mint>& a, const\
-    \ std::vector<mint>& b) {\n  if (a.size() == 0 || b.size() == 0) return std::vector<mint>();\n\
-    \  vector<mint> ret(a.size() + b.size() - 1);\n  for(int i=0; i<int(a.size());\
-    \ i++) {\n    for(int j=0; j<int(b.size()); j++) {\n      ret[i+j] += a[i] * b[j];\n\
-    \    }\n  }\n\n  return ret;\n}\n\n// TODO: \u30CA\u30A4\u30FC\u30D6\u306A\u7B46\
-    \u7B97\u306E\u307B\u3046\u304C\u5B9A\u6570\u500D\u304C(\u305F\u3076\u3093)\u826F\
-    \u3044\u306E\u3067\u305D\u308C\u306B\u3059\u308B\u3079\u304D\n// \u3068\u308A\u3042\
-    \u3048\u305A\u306FNewton\u6CD5\u306E\u307B\u3046\u304C\u5B9F\u88C5\u304C\u697D\
-    \u306A\u306E\u3067\u305D\u308C\u3067\u3084\u308B\ntemplate <typename mint>\nvoid\
-    \ FPS<mint>::next_inv(FPS<mint>& g) const {\n\n  int d = g.size();\n  FPS<mint>\
-    \ g_2d = (mint(2) * g  - (*this) * g * g).pre(2*d);\n  g = g_2d;\n}\n\n\ntemplate\
-    \ <typename mint>\nFPS<mint> FPS<mint>::inv(int deg) const {\n  assert(_vec[0]\
-    \ != mint(0));\n  if (deg == -1) deg = size();\n  FPS g(1);\n  g._vec[0] = mint(_vec[0]).inv();\n\
-    \n  for (int d = 1; d < deg; d <<= 1) {\n    next_inv(g);\n  }\n\n  return g.pre(deg);\n\
-    }\n\ntemplate<typename mint> \nvoid FPS<mint>::CooleyTukeyNTT998244353([[maybe_unused]]\
-    \ std::vector<mint>& a, [[maybe_unused]] bool is_reverse) const {\n  assert(false);\n\
-    \  return;\n}\n#endif // HARUILIB_FORMAL_POWER_SERIES_NAIVE_FPS_HPP"
+    \ FPS<mint>& g, int deg = -1) {\n  std::vector<std::pair<int, mint>> vpmi;\n\n\
+    \  for (int i = 0; i < g.size(); i++)\n    if (g[i] != mint(0)) vpmi.emplace_back(i,\
+    \ g[i]);\n\n  return multiply_sparse(f, vpmi, deg);\n}\n\ntemplate <typename mint>\n\
+    FPS<mint> FPS<mint>::mul_sparse(const FPS<mint>& g, int deg) const {\n  return\
+    \ multiply_sparse(*this, g, deg);\n}\n\n} // namespace haruilib\n\n\n#line 343\
+    \ \"formal_power_series/formal_power_series.hpp\"\n\n\n#line 9 \"formal_power_series/fps_naive.hpp\"\
+    \n\nnamespace haruilib {\n\ntemplate<typename mint>\nstd::vector<mint> FPS<mint>::multiply(const\
+    \ std::vector<mint>& a, const std::vector<mint>& b) {\n  if (a.size() == 0 ||\
+    \ b.size() == 0) return std::vector<mint>();\n  std::vector<mint> ret(a.size()\
+    \ + b.size() - 1);\n  for(int i=0; i<int(a.size()); i++) {\n    for(int j=0; j<int(b.size());\
+    \ j++) {\n      ret[i+j] += a[i] * b[j];\n    }\n  }\n\n  return ret;\n}\n\n//\
+    \ TODO: \u30CA\u30A4\u30FC\u30D6\u306A\u7B46\u7B97\u306E\u307B\u3046\u304C\u5B9A\
+    \u6570\u500D\u304C(\u305F\u3076\u3093)\u826F\u3044\u306E\u3067\u305D\u308C\u306B\
+    \u3059\u308B\u3079\u304D\n// \u3068\u308A\u3042\u3048\u305A\u306FNewton\u6CD5\u306E\
+    \u307B\u3046\u304C\u5B9F\u88C5\u304C\u697D\u306A\u306E\u3067\u305D\u308C\u3067\
+    \u3084\u308B\ntemplate <typename mint>\nvoid FPS<mint>::next_inv(FPS<mint>& g)\
+    \ const {\n\n  int d = g.size();\n  FPS<mint> g_2d = (mint(2) * g  - (*this) *\
+    \ g * g).pre(2*d);\n  g = g_2d;\n}\n\n\ntemplate <typename mint>\nFPS<mint> FPS<mint>::inv(int\
+    \ deg) const {\n  assert(_vec[0] != mint(0));\n  if (deg == -1) deg = size();\n\
+    \  FPS g(1);\n  g._vec[0] = mint(_vec[0]).inv();\n\n  for (int d = 1; d < deg;\
+    \ d <<= 1) {\n    next_inv(g);\n  }\n\n  return g.pre(deg);\n}\n\ntemplate<typename\
+    \ mint> \nvoid FPS<mint>::CooleyTukeyNTT998244353([[maybe_unused]] std::vector<mint>&\
+    \ a, [[maybe_unused]] bool is_reverse) const {\n  assert(false);\n  return;\n\
+    }\n\n} // namespace haruilib\n\n\n"
+  code: "#ifndef HARUILIB_FORMAL_POWER_SERIES_FPS_NAIVE_HPP\n#define HARUILIB_FORMAL_POWER_SERIES_FPS_NAIVE_HPP\n\
+    // https://harui-i.github.io/library/formal_power_series/fps_naive.hpp.html\n\n\
+    #include <cassert>\n#include <vector>\n\n#include \"formal_power_series/formal_power_series.hpp\"\
+    \n\nnamespace haruilib {\n\ntemplate<typename mint>\nstd::vector<mint> FPS<mint>::multiply(const\
+    \ std::vector<mint>& a, const std::vector<mint>& b) {\n  if (a.size() == 0 ||\
+    \ b.size() == 0) return std::vector<mint>();\n  std::vector<mint> ret(a.size()\
+    \ + b.size() - 1);\n  for(int i=0; i<int(a.size()); i++) {\n    for(int j=0; j<int(b.size());\
+    \ j++) {\n      ret[i+j] += a[i] * b[j];\n    }\n  }\n\n  return ret;\n}\n\n//\
+    \ TODO: \u30CA\u30A4\u30FC\u30D6\u306A\u7B46\u7B97\u306E\u307B\u3046\u304C\u5B9A\
+    \u6570\u500D\u304C(\u305F\u3076\u3093)\u826F\u3044\u306E\u3067\u305D\u308C\u306B\
+    \u3059\u308B\u3079\u304D\n// \u3068\u308A\u3042\u3048\u305A\u306FNewton\u6CD5\u306E\
+    \u307B\u3046\u304C\u5B9F\u88C5\u304C\u697D\u306A\u306E\u3067\u305D\u308C\u3067\
+    \u3084\u308B\ntemplate <typename mint>\nvoid FPS<mint>::next_inv(FPS<mint>& g)\
+    \ const {\n\n  int d = g.size();\n  FPS<mint> g_2d = (mint(2) * g  - (*this) *\
+    \ g * g).pre(2*d);\n  g = g_2d;\n}\n\n\ntemplate <typename mint>\nFPS<mint> FPS<mint>::inv(int\
+    \ deg) const {\n  assert(_vec[0] != mint(0));\n  if (deg == -1) deg = size();\n\
+    \  FPS g(1);\n  g._vec[0] = mint(_vec[0]).inv();\n\n  for (int d = 1; d < deg;\
+    \ d <<= 1) {\n    next_inv(g);\n  }\n\n  return g.pre(deg);\n}\n\ntemplate<typename\
+    \ mint> \nvoid FPS<mint>::CooleyTukeyNTT998244353([[maybe_unused]] std::vector<mint>&\
+    \ a, [[maybe_unused]] bool is_reverse) const {\n  assert(false);\n  return;\n\
+    }\n\n} // namespace haruilib\n\n#endif // HARUILIB_FORMAL_POWER_SERIES_FPS_NAIVE_HPP"
   dependsOn:
-  - formal-power-series/formal-power-series.hpp
+  - formal_power_series/formal_power_series.hpp
   - math/modint.hpp
   - math/external_gcd.hpp
-  - formal-power-series/fps-sparse.hpp
+  - formal_power_series/fps_sparse.hpp
   isVerificationFile: false
-  path: formal-power-series/fps-naive.hpp
+  path: formal_power_series/fps_naive.hpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
-documentation_of: formal-power-series/fps-naive.hpp
+documentation_of: formal_power_series/fps_naive.hpp
 layout: document
 redirect_from:
-- /library/formal-power-series/fps-naive.hpp
-- /library/formal-power-series/fps-naive.hpp.html
-title: formal-power-series/fps-naive.hpp
+- /library/formal_power_series/fps_naive.hpp
+- /library/formal_power_series/fps_naive.hpp.html
+title: formal_power_series/fps_naive.hpp
 ---

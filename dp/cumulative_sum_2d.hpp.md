@@ -11,12 +11,12 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
-    - https://harui-i.github.io/library/dp/cumulative-sum-2d.hpp.html
+    - https://harui-i.github.io/library/dp/cumulative_sum_2d.hpp.html
     - https://ngtkana.hatenablog.com/entry/2023/12/04/194327
-  bundledCode: "#line 1 \"dp/cumulative-sum-2d.hpp\"\n\n\n// https://harui-i.github.io/library/dp/cumulative-sum-2d.hpp.html\n\
-    \n#include <cassert>\n#include <vector>\n\ntemplate<class T>\nstruct CumulativeSum2D\
-    \ {\n  bool has_built = false;\n  int H, W;\n  std::vector<std::vector<T>> data;\n\
-    \n  CumulativeSum2D(int _H, int _W)  : H(_H), W(_W), data(std::vector<std::vector<T>>(H+1,\
+  bundledCode: "#line 1 \"dp/cumulative_sum_2d.hpp\"\n\n\n// https://harui-i.github.io/library/dp/cumulative_sum_2d.hpp.html\n\
+    \n#include <cassert>\n#include <vector>\n\nnamespace haruilib {\n\ntemplate<class\
+    \ T>\nstruct CumulativeSum2D {\n  bool has_built = false;\n  int H, W;\n  std::vector<std::vector<T>>\
+    \ data;\n\n  CumulativeSum2D(int _H, int _W)  : H(_H), W(_W), data(std::vector<std::vector<T>>(H+1,\
     \ std::vector<T>(W+1))) {\n  }\n\n  void add (int i, int j, T x) {\n    assert(0\
     \ <= i && i < H && 0 <= j && j < W && !has_built);\n    data[i+1][j+1] += x;\n\
     \  }\n\n  // https://ngtkana.hatenablog.com/entry/2023/12/04/194327\n  // 1B\n\
@@ -28,12 +28,12 @@ data:
     \    assert(has_built);\n    assert(0 <= si && si < H && 0 <= sj && sj < W);\n\
     \    assert(0 <= gi && gi <= H && 0 <= gj && gj <= W);\n    assert(si <= gi &&\
     \ sj <= gj);\n    return data[gi][gj] - data[si][gj] - data[gi][sj] + data[si][sj];\n\
-    \  }\n};\n\n"
+    \  }\n};\n\n} // namespace haruilib\n\n\n"
   code: "#ifndef HARUILIB_DP_CUMULATIVE_SUM_2D_HPP\n#define HARUILIB_DP_CUMULATIVE_SUM_2D_HPP\n\
-    // https://harui-i.github.io/library/dp/cumulative-sum-2d.hpp.html\n\n#include\
-    \ <cassert>\n#include <vector>\n\ntemplate<class T>\nstruct CumulativeSum2D {\n\
-    \  bool has_built = false;\n  int H, W;\n  std::vector<std::vector<T>> data;\n\
-    \n  CumulativeSum2D(int _H, int _W)  : H(_H), W(_W), data(std::vector<std::vector<T>>(H+1,\
+    // https://harui-i.github.io/library/dp/cumulative_sum_2d.hpp.html\n\n#include\
+    \ <cassert>\n#include <vector>\n\nnamespace haruilib {\n\ntemplate<class T>\n\
+    struct CumulativeSum2D {\n  bool has_built = false;\n  int H, W;\n  std::vector<std::vector<T>>\
+    \ data;\n\n  CumulativeSum2D(int _H, int _W)  : H(_H), W(_W), data(std::vector<std::vector<T>>(H+1,\
     \ std::vector<T>(W+1))) {\n  }\n\n  void add (int i, int j, T x) {\n    assert(0\
     \ <= i && i < H && 0 <= j && j < W && !has_built);\n    data[i+1][j+1] += x;\n\
     \  }\n\n  // https://ngtkana.hatenablog.com/entry/2023/12/04/194327\n  // 1B\n\
@@ -45,16 +45,16 @@ data:
     \    assert(has_built);\n    assert(0 <= si && si < H && 0 <= sj && sj < W);\n\
     \    assert(0 <= gi && gi <= H && 0 <= gj && gj <= W);\n    assert(si <= gi &&\
     \ sj <= gj);\n    return data[gi][gj] - data[si][gj] - data[gi][sj] + data[si][sj];\n\
-    \  }\n};\n#endif //HARUILIB_DP_CUMULATIVE_SUM_2D_HPP"
+    \  }\n};\n\n} // namespace haruilib\n\n#endif // HARUILIB_DP_CUMULATIVE_SUM_2D_HPP"
   dependsOn: []
   isVerificationFile: false
-  path: dp/cumulative-sum-2d.hpp
+  path: dp/cumulative_sum_2d.hpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/aoj-0560.test.cpp
-documentation_of: dp/cumulative-sum-2d.hpp
+documentation_of: dp/cumulative_sum_2d.hpp
 layout: document
 title: "Cumulative Sum 2D (\u4E8C\u6B21\u5143\u7D2F\u7A4D\u548C)"
 ---

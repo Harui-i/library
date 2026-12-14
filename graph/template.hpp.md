@@ -40,8 +40,25 @@ data:
     links:
     - https://harui-i.github.io/library/graph/template.hpp.html
   bundledCode: "#line 1 \"graph/template.hpp\"\n\n\n// https://harui-i.github.io/library/graph/template.hpp.html\n\
-    \n#include <vector>\n\ntemplate <typename T>\nstruct Edge {\n  int from; int to;\n\
-    \  T cost;\n\n  // default constructor\n  Edge () : from(-1), to(-1), cost(T(0))\
+    \n#include <vector>\n\nnamespace haruilib {\n\ntemplate <typename T>\nstruct Edge\
+    \ {\n  int from; int to;\n  T cost;\n\n  // default constructor\n  Edge () : from(-1),\
+    \ to(-1), cost(T(0)) {}\n\n  Edge(int _from, int _to, T _cost) : from(_from),\
+    \ to(_to), cost(_cost) {}\n\n  // unweighted\n  Edge(int _from, int _to) : from(_from),\
+    \ to(_to), cost(T(1)) {}\n\n  bool operator==(const Edge& rhs) const {\n    return\
+    \ from == rhs.from && to == rhs.to && cost == rhs.cost;\n  }\n\n  bool operator<(const\
+    \ Edge& rhs) const {\n    return cost < rhs.cost;\n  }\n  \n  bool operator>(const\
+    \ Edge& rhs) const {\n    return cost > rhs.cost;\n  }\n\n};\n\n\ntemplate <typename\
+    \ T>\nstruct Graph : std::vector<std::vector<Edge<T>>> {\n\n  using std::vector<std::vector<Edge<T>>>::vector;\
+    \ // inherit constructors\n\n  void add_edge(int i, Edge<T> e) {\n    (*this)[i].push_back(e);\n\
+    \  }\n\n  void add_edge(Edge<T> e) {\n    (*this)[e.from].push_back(e);\n  }\n\
+    \n  // weighted\n  void add_edge(int _from, int _to, T _cost) {\n    (*this)[_from].push_back(Edge(_from,\
+    \ _to, _cost));\n  }\n\n  // unweighted\n  void add_edge(int _from, int _to) {\n\
+    \    (*this)[_from].push_back(Edge(_from, _to, T(1)));\n  }\n\n};\n\n} // namespace\
+    \ haruilib\n\n\n"
+  code: "#ifndef HARUILIB_GRAPH_TEMPLATE_HPP\n#define HARUILIB_GRAPH_TEMPLATE_HPP\n\
+    // https://harui-i.github.io/library/graph/template.hpp.html\n\n#include <vector>\n\
+    \nnamespace haruilib {\n\ntemplate <typename T>\nstruct Edge {\n  int from; int\
+    \ to;\n  T cost;\n\n  // default constructor\n  Edge () : from(-1), to(-1), cost(T(0))\
     \ {}\n\n  Edge(int _from, int _to, T _cost) : from(_from), to(_to), cost(_cost)\
     \ {}\n\n  // unweighted\n  Edge(int _from, int _to) : from(_from), to(_to), cost(T(1))\
     \ {}\n\n  bool operator==(const Edge& rhs) const {\n    return from == rhs.from\
@@ -53,41 +70,25 @@ data:
     \  }\n\n  void add_edge(Edge<T> e) {\n    (*this)[e.from].push_back(e);\n  }\n\
     \n  // weighted\n  void add_edge(int _from, int _to, T _cost) {\n    (*this)[_from].push_back(Edge(_from,\
     \ _to, _cost));\n  }\n\n  // unweighted\n  void add_edge(int _from, int _to) {\n\
-    \    (*this)[_from].push_back(Edge(_from, _to, T(1)));\n  }\n\n};\n\n\n"
-  code: "#ifndef HARUILIB_GRAPH_TEMPLATE_HPP\n#define HARUILIB_GRAPH_TEMPLATE_HPP\n\
-    // https://harui-i.github.io/library/graph/template.hpp.html\n\n#include <vector>\n\
-    \ntemplate <typename T>\nstruct Edge {\n  int from; int to;\n  T cost;\n\n  //\
-    \ default constructor\n  Edge () : from(-1), to(-1), cost(T(0)) {}\n\n  Edge(int\
-    \ _from, int _to, T _cost) : from(_from), to(_to), cost(_cost) {}\n\n  // unweighted\n\
-    \  Edge(int _from, int _to) : from(_from), to(_to), cost(T(1)) {}\n\n  bool operator==(const\
-    \ Edge& rhs) const {\n    return from == rhs.from && to == rhs.to && cost == rhs.cost;\n\
-    \  }\n\n  bool operator<(const Edge& rhs) const {\n    return cost < rhs.cost;\n\
-    \  }\n  \n  bool operator>(const Edge& rhs) const {\n    return cost > rhs.cost;\n\
-    \  }\n\n};\n\n\ntemplate <typename T>\nstruct Graph : std::vector<std::vector<Edge<T>>>\
-    \ {\n\n  using std::vector<std::vector<Edge<T>>>::vector; // inherit constructors\n\
-    \n  void add_edge(int i, Edge<T> e) {\n    (*this)[i].push_back(e);\n  }\n\n \
-    \ void add_edge(Edge<T> e) {\n    (*this)[e.from].push_back(e);\n  }\n\n  // weighted\n\
-    \  void add_edge(int _from, int _to, T _cost) {\n    (*this)[_from].push_back(Edge(_from,\
-    \ _to, _cost));\n  }\n\n  // unweighted\n  void add_edge(int _from, int _to) {\n\
-    \    (*this)[_from].push_back(Edge(_from, _to, T(1)));\n  }\n\n};\n\n#endif //\
-    \ HARUILIB_GRAPH_TEMPLATE_HPP"
+    \    (*this)[_from].push_back(Edge(_from, _to, T(1)));\n  }\n\n};\n\n} // namespace\
+    \ haruilib\n\n#endif // HARUILIB_GRAPH_TEMPLATE_HPP"
   dependsOn: []
   isVerificationFile: false
   path: graph/template.hpp
   requiredBy:
-  - graph/diameter.hpp
-  - graph/dijkstra.hpp
   - graph/bellmanford.hpp
   - graph/tree/heavy_light_decomposition.hpp
-  timestamp: '2026-11-03 12:08:18+09:00'
+  - graph/diameter.hpp
+  - graph/dijkstra.hpp
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/yosupo-tree-diameter.test.cpp
+  - test/verify/yosupo-vertex-set-path-composite.test.cpp
   - test/verify/yosupo-vertex-add-subtree-sum.test.cpp
   - test/verify/aoj-grl-1b.test.cpp
-  - test/verify/yosupo-shortest-path.test.cpp
-  - test/verify/yosupo-vertex-set-path-composite.test.cpp
   - test/verify/yosupo-vertex-add-path-sum.test.cpp
+  - test/verify/yosupo-shortest-path.test.cpp
 documentation_of: graph/template.hpp
 layout: document
 redirect_from:

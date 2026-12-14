@@ -11,19 +11,20 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
-    - https://harui-i.github.io/library/structure/potentialized-union-find-tree.hpp.html
-  bundledCode: "#line 1 \"structure/potentialized-union-find-tree.hpp\"\n\n\n// https://harui-i.github.io/library/structure/potentialized-union-find-tree.hpp.html\n\
-    \n#include <vector>\n\ntemplate <typename T, T(*op)(T, T), T(*invop)(T, T), T(*e)()>\n\
-    struct PotentializedUnionFindTree {\nprivate:\n  int n;\n  std::vector<int> parent;\n\
-    \  std::vector<int> rank;\n  std::vector<T> potential;\n\npublic:\n  explicit\
-    \ PotentializedUnionFindTree(int _n) : n(_n), parent(_n), rank(_n, 0), potential(_n,\
-    \ e()) {\n    for (int i = 0; i < n; ++i) {\n      parent[i] = i;\n    }\n  }\n\
-    \  \n  int merge(int a, int b, T d) {\n    assert(0 <= a && a < n);\n    assert(0\
-    \ <= b && b < n);\n    int rootA = leader(a);\n    int rootB = leader(b);\n\n\
-    \    if (rootA == rootB) return rootA;\n\n    T new_potential = invop(potential[a],\
-    \ op(d, potential[b]));\n\n    if (rank[rootA] < rank[rootB]) {  \n      std::swap(rootA,\
-    \ rootB);\n      new_potential = invop(e(), new_potential);\n    }\n\n    parent[rootB]\
-    \ = rootA;\n    potential[rootB] = new_potential;\n\n    if (rank[rootA] == rank[rootB])\
+    - https://harui-i.github.io/library/structure/potentialized_union_find_tree.hpp.html
+  bundledCode: "#line 1 \"structure/potentialized_union_find_tree.hpp\"\n\n\n// https://harui-i.github.io/library/structure/potentialized_union_find_tree.hpp.html\n\
+    \n#include <cassert>\n#include <utility>\n#include <vector>\n\nnamespace haruilib\
+    \ {\n\ntemplate <typename T, T(*op)(T, T), T(*invop)(T, T), T(*e)()>\nstruct PotentializedUnionFindTree\
+    \ {\nprivate:\n  int n;\n  std::vector<int> parent;\n  std::vector<int> rank;\n\
+    \  std::vector<T> potential;\n\npublic:\n  explicit PotentializedUnionFindTree(int\
+    \ _n) : n(_n), parent(_n), rank(_n, 0), potential(_n, e()) {\n    for (int i =\
+    \ 0; i < n; ++i) {\n      parent[i] = i;\n    }\n  }\n  \n  int merge(int a, int\
+    \ b, T d) {\n    assert(0 <= a && a < n);\n    assert(0 <= b && b < n);\n    int\
+    \ rootA = leader(a);\n    int rootB = leader(b);\n\n    if (rootA == rootB) return\
+    \ rootA;\n\n    T new_potential = invop(potential[a], op(d, potential[b]));\n\n\
+    \    if (rank[rootA] < rank[rootB]) {  \n      std::swap(rootA, rootB);\n    \
+    \  new_potential = invop(e(), new_potential);\n    }\n\n    parent[rootB] = rootA;\n\
+    \    potential[rootB] = new_potential;\n\n    if (rank[rootA] == rank[rootB])\
     \ {\n      rank[rootA]++;\n    }\n\n    return rootA;\n  }\n\n  bool same(int\
     \ a, int b) {\n    assert(0 <= a && a < n);\n    assert(0 <= b && b < n);\n  \
     \  return leader(a) == leader(b);\n  }\n\n  int leader(int a) {\n    assert(0\
@@ -34,20 +35,21 @@ data:
     \ i = 0; i < n; ++i) {\n      if (leader(i) == root) {\n        ++size;\n    \
     \  }\n    }\n    return size;\n  }\n\n  T diff(int a, int b) {\n    assert(0 <=\
     \ a && a < n);\n    assert(0 <= b && b < n);\n    assert(same(a,b));\n    return\
-    \ invop(potential[a], potential[b]);\n  }\n};\n\n\n"
+    \ invop(potential[a], potential[b]);\n  }\n};\n\n} // namespace haruilib\n\n\n"
   code: "#ifndef HARUILIB_STRUCTURE_POTENTIALIZED_UNION_FIND_TREE_HPP\n#define HARUILIB_STRUCTURE_POTENTIALIZED_UNION_FIND_TREE_HPP\n\
-    // https://harui-i.github.io/library/structure/potentialized-union-find-tree.hpp.html\n\
-    \n#include <vector>\n\ntemplate <typename T, T(*op)(T, T), T(*invop)(T, T), T(*e)()>\n\
-    struct PotentializedUnionFindTree {\nprivate:\n  int n;\n  std::vector<int> parent;\n\
-    \  std::vector<int> rank;\n  std::vector<T> potential;\n\npublic:\n  explicit\
-    \ PotentializedUnionFindTree(int _n) : n(_n), parent(_n), rank(_n, 0), potential(_n,\
-    \ e()) {\n    for (int i = 0; i < n; ++i) {\n      parent[i] = i;\n    }\n  }\n\
-    \  \n  int merge(int a, int b, T d) {\n    assert(0 <= a && a < n);\n    assert(0\
-    \ <= b && b < n);\n    int rootA = leader(a);\n    int rootB = leader(b);\n\n\
-    \    if (rootA == rootB) return rootA;\n\n    T new_potential = invop(potential[a],\
-    \ op(d, potential[b]));\n\n    if (rank[rootA] < rank[rootB]) {  \n      std::swap(rootA,\
-    \ rootB);\n      new_potential = invop(e(), new_potential);\n    }\n\n    parent[rootB]\
-    \ = rootA;\n    potential[rootB] = new_potential;\n\n    if (rank[rootA] == rank[rootB])\
+    // https://harui-i.github.io/library/structure/potentialized_union_find_tree.hpp.html\n\
+    \n#include <cassert>\n#include <utility>\n#include <vector>\n\nnamespace haruilib\
+    \ {\n\ntemplate <typename T, T(*op)(T, T), T(*invop)(T, T), T(*e)()>\nstruct PotentializedUnionFindTree\
+    \ {\nprivate:\n  int n;\n  std::vector<int> parent;\n  std::vector<int> rank;\n\
+    \  std::vector<T> potential;\n\npublic:\n  explicit PotentializedUnionFindTree(int\
+    \ _n) : n(_n), parent(_n), rank(_n, 0), potential(_n, e()) {\n    for (int i =\
+    \ 0; i < n; ++i) {\n      parent[i] = i;\n    }\n  }\n  \n  int merge(int a, int\
+    \ b, T d) {\n    assert(0 <= a && a < n);\n    assert(0 <= b && b < n);\n    int\
+    \ rootA = leader(a);\n    int rootB = leader(b);\n\n    if (rootA == rootB) return\
+    \ rootA;\n\n    T new_potential = invop(potential[a], op(d, potential[b]));\n\n\
+    \    if (rank[rootA] < rank[rootB]) {  \n      std::swap(rootA, rootB);\n    \
+    \  new_potential = invop(e(), new_potential);\n    }\n\n    parent[rootB] = rootA;\n\
+    \    potential[rootB] = new_potential;\n\n    if (rank[rootA] == rank[rootB])\
     \ {\n      rank[rootA]++;\n    }\n\n    return rootA;\n  }\n\n  bool same(int\
     \ a, int b) {\n    assert(0 <= a && a < n);\n    assert(0 <= b && b < n);\n  \
     \  return leader(a) == leader(b);\n  }\n\n  int leader(int a) {\n    assert(0\
@@ -58,16 +60,17 @@ data:
     \ i = 0; i < n; ++i) {\n      if (leader(i) == root) {\n        ++size;\n    \
     \  }\n    }\n    return size;\n  }\n\n  T diff(int a, int b) {\n    assert(0 <=\
     \ a && a < n);\n    assert(0 <= b && b < n);\n    assert(same(a,b));\n    return\
-    \ invop(potential[a], potential[b]);\n  }\n};\n\n#endif // HARUILIB_STRUCTURE_POTENTIALIZED_UNION_FIND_TREE_HPP"
+    \ invop(potential[a], potential[b]);\n  }\n};\n\n} // namespace haruilib\n\n#endif\
+    \ // HARUILIB_STRUCTURE_POTENTIALIZED_UNION_FIND_TREE_HPP"
   dependsOn: []
   isVerificationFile: false
-  path: structure/potentialized-union-find-tree.hpp
+  path: structure/potentialized_union_find_tree.hpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/structure/aoj-dsl1-b.test.cpp
-documentation_of: structure/potentialized-union-find-tree.hpp
+documentation_of: structure/potentialized_union_find_tree.hpp
 layout: document
 title: "Potentialized Union Find Tree (\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3064\u304D\
   UnionFind\u6728)"

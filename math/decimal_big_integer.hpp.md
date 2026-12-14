@@ -21,7 +21,7 @@ data:
   bundledCode: "#line 1 \"math/decimal_big_integer.hpp\"\n\n\n// https://harui-i.github.io/library/math/decimal_big_integer.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cctype>\n#include <cstdint>\n\
     #include <iomanip>\n#include <iostream>\n#include <string>\n#include <tuple>\n\
-    #include <utility>\n#include <vector>\n\nnamespace decimal_big_integer_internal\
+    #include <utility>\n#include <vector>\n\nnamespace haruilib {\n\nnamespace decimal_big_integer_internal\
     \ {\n\ntemplate<int MOD, int G>\nstruct NTT {\n  static int mod_pow(int a, int\
     \ e) {\n    long long r = 1, x = a;\n    while(e > 0) {\n      if(e & 1) r = r\
     \ * x % MOD;\n      x = x * x % MOD;\n      e >>= 1;\n    }\n    return (int)r;\n\
@@ -241,16 +241,16 @@ data:
     \ std::istream& operator>>(std::istream& is, DecimalBigInteger& v) {\n    std::string\
     \ s;\n    is >> s;\n    v.read(s);\n    return is;\n  }\n  friend std::ostream&\
     \ operator<<(std::ostream& os, const DecimalBigInteger& v) {\n    return os <<\
-    \ v.to_string();\n  }\n};\n\n\n"
+    \ v.to_string();\n  }\n};\n\n} // namespace haruilib\n\n\n"
   code: "#ifndef HARUILIB_MATH_DECIMAL_BIG_INTEGER_HPP\n#define HARUILIB_MATH_DECIMAL_BIG_INTEGER_HPP\n\
     // https://harui-i.github.io/library/math/decimal_big_integer.hpp.html\n\n#include\
     \ <algorithm>\n#include <cassert>\n#include <cctype>\n#include <cstdint>\n#include\
     \ <iomanip>\n#include <iostream>\n#include <string>\n#include <tuple>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace decimal_big_integer_internal {\n\n\
-    template<int MOD, int G>\nstruct NTT {\n  static int mod_pow(int a, int e) {\n\
-    \    long long r = 1, x = a;\n    while(e > 0) {\n      if(e & 1) r = r * x %\
-    \ MOD;\n      x = x * x % MOD;\n      e >>= 1;\n    }\n    return (int)r;\n  }\n\
-    \n  static void ntt(std::vector<int>& a, bool inverse) {\n    int n = (int)a.size();\n\
+    \ <utility>\n#include <vector>\n\nnamespace haruilib {\n\nnamespace decimal_big_integer_internal\
+    \ {\n\ntemplate<int MOD, int G>\nstruct NTT {\n  static int mod_pow(int a, int\
+    \ e) {\n    long long r = 1, x = a;\n    while(e > 0) {\n      if(e & 1) r = r\
+    \ * x % MOD;\n      x = x * x % MOD;\n      e >>= 1;\n    }\n    return (int)r;\n\
+    \  }\n\n  static void ntt(std::vector<int>& a, bool inverse) {\n    int n = (int)a.size();\n\
     \    for(int i=1, j=0; i<n; i++) {\n      int bit = n >> 1;\n      for(; j & bit;\
     \ bit >>= 1) j ^= bit;\n      j ^= bit;\n      if(i < j) std::swap(a[i], a[j]);\n\
     \    }\n\n    for(int len=2; len<=n; len<<=1) {\n      int wlen = mod_pow(G, (MOD\
@@ -466,17 +466,17 @@ data:
     \ std::istream& operator>>(std::istream& is, DecimalBigInteger& v) {\n    std::string\
     \ s;\n    is >> s;\n    v.read(s);\n    return is;\n  }\n  friend std::ostream&\
     \ operator<<(std::ostream& os, const DecimalBigInteger& v) {\n    return os <<\
-    \ v.to_string();\n  }\n};\n\n#endif // HARUILIB_MATH_DECIMAL_BIG_INTEGER_HPP\n"
+    \ v.to_string();\n  }\n};\n\n} // namespace haruilib\n\n#endif // HARUILIB_MATH_DECIMAL_BIG_INTEGER_HPP\n"
   dependsOn: []
   isVerificationFile: false
   path: math/decimal_big_integer.hpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/verify/math/yosupo-addition-of-big-integers.test.cpp
   - test/verify/math/yosupo-division-of-big-integers.test.cpp
   - test/verify/math/yosupo-multiplication-of-big-integers.test.cpp
-  - test/verify/math/yosupo-addition-of-big-integers.test.cpp
 documentation_of: math/decimal_big_integer.hpp
 layout: document
 title: decimal_big_integer

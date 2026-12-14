@@ -14,11 +14,12 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
-    - https://harui-i.github.io/library/string/rolling-hash.hpp.html
-  bundledCode: "#line 1 \"string/rolling-hash.hpp\"\n\n\n// https://harui-i.github.io/library/string/rolling-hash.hpp.html\n\
-    \n#include <iostream>\n#include <vector>\n#include <string>\n\n#line 1 \"math/modint2611.hpp\"\
-    \n\n\n// https://harui-i.github.io/library/math/modint2611.hpp.html\n\n#include\
-    \ <random>\n#include <chrono>\n/*\n\u6CD5\u304C2^61 - 1\u306Emodint\ncf: https://qiita.com/keymoon/items/11fac5627672a6d6a9f6\n\
+    - https://harui-i.github.io/library/string/rolling_hash.hpp.html
+  bundledCode: "#line 1 \"string/rolling_hash.hpp\"\n\n\n// https://harui-i.github.io/library/string/rolling_hash.hpp.html\n\
+    \n#include <cassert>\n#include <iostream>\n#include <vector>\n#include <string>\n\
+    \n#line 1 \"math/modint2611.hpp\"\n\n\n// https://harui-i.github.io/library/math/modint2611.hpp.html\n\
+    \n#include <chrono>\n#include <cstdint>\n#include <random>\n\nnamespace haruilib\
+    \ {\n/*\n\u6CD5\u304C2^61 - 1\u306Emodint\ncf: https://qiita.com/keymoon/items/11fac5627672a6d6a9f6\n\
     \ */\n\nstruct modint2611 {\n\n  constexpr static const uint64_t mod = (1ull <<\
     \ 61ull) - 1;\n  using uint128_t = __uint128_t;\n  uint64_t _val;\n\n  constexpr\
     \ explicit modint2611() : _val(0) {}\n\n  constexpr explicit modint2611(uint64_t\
@@ -42,48 +43,11 @@ data:
     \ ret = modint2611(1);\n    modint2611 base = *this;\n    while (n) {\n      if\
     \ (n & 1) ret *= base;\n      base *= base;\n      n >>= 1;\n    }\n    return\
     \ ret;\n  }\n\n  constexpr modint2611 inv() const {\n    return (*this).pow(mod\
-    \ - 2);\n  }\n\n  static inline modint2611 generate_base() {\n    mt19937_64 mt(chrono::steady_clock::now().time_since_epoch().count());\n\
-    \    uniform_int_distribution< uint64_t > rand(1, mod - 1);\n\n    return modint2611(rand(mt));\n\
-    \  }\n\n};\n\n\n#line 10 \"string/rolling-hash.hpp\"\n\nstruct Hash {\n  using\
-    \ mint = modint2611;\n  mint hash;\n  mint base;\n  int len;\n\n  // \u30B3\u30F3\
-    \u30B9\u30C8\u30E9\u30AF\u30BF\n  constexpr Hash(mint _hash, mint _base, int _len):\
-    \ hash(_hash), base(_base), len(_len) {\n  }\n\n  // \u6587\u5B57\u5217s\u306E\
-    \u30CF\u30C3\u30B7\u30E5\u3092\u8FD4\u3059\n  constexpr Hash(std::string s, mint\
-    \ _base): hash(mint(0)), base(_base) {\n    hash = mint(0);\n    base = _base;\n\
-    \    len = int(s.size());\n\n    mint pow = mint(1);\n    for (int i=0; i<int(s.size());\
-    \ i++){\n      hash += pow * mint(s[i]);\n      pow *= base;\n    }\n  }\n\n \
-    \ // \u6587\u5B57c\u306E\u30CF\u30C3\u30B7\u30E5\u3092\u8FD4\u3059\n  constexpr\
-    \ Hash(char c, mint _base): base(_base) {\n    hash = mint(c) * base;\n    len\
-    \ = 1;\n  }\n\n  // \u6587\u5B57\u5217\u3068\u3057\u3066\u306E\u7D50\u5408\u3092\
-    \u3057\u305F\u3042\u3068\u306EHash\u3092\u8FD4\u3059\n  constexpr Hash& operator+=(const\
-    \ Hash& rhs) {\n    assert(base == rhs.base);\n    hash += base.pow(len) * rhs.hash;\n\
-    \    len += rhs.len;\n    return *this;\n  }\n\n  // \u6587\u5B57\u5217\u3068\u3057\
-    \u3066\u306E\u7D50\u5408\u3092\u3057\u305F\u3042\u3068\u306EHash\u3092\u8FD4\u3059\
-    \n  constexpr Hash& operator+=(const char& c) {\n    hash += base.pow(len) * mint(c);\n\
-    \    len++;\n    return *this;\n  }\n\n  constexpr Hash operator+(const Hash&\
-    \ rhs) const {\n    return Hash(*this) += rhs; \n  }\n\n  constexpr Hash operator+(const\
-    \ char& c) const {\n    return Hash(*this) + c;\n  }\n\n  constexpr bool operator==(const\
-    \ Hash& rhs) const {\n    return len == rhs.len && hash == rhs.hash;\n  }\n\n\
-    \  bool operator<(const Hash& rhs) const {\n    assert(base == rhs.base);\n  \
-    \  if (hash.val() < rhs.hash.val()) return true;\n    if (hash.val() > rhs.hash.val())\
-    \ return false;\n    return len < rhs.len;\n  }\n\n  bool operator>(const Hash&\
-    \ rhs) const {\n    assert(base == rhs.base);\n    if (hash.val() > rhs.hash.val())\
-    \ return false;\n    if (hash.val() < rhs.hash.val()) return true;\n    return\
-    \ len > rhs.len;\n  }\n\n  friend std::ostream& operator<<(std::ostream& os, const\
-    \ Hash& hash) {\n    os << \"Hash{len: \";\n    os << hash.len;\n    os << \"\
-    , hash: \";\n    os << hash.hash.val();\n    os << \", base: \";\n    os << hash.base.val();\n\
-    \    os << \"}\";\n    return os;\n  }\n};\n\nstruct RollingHash {\n  using mint\
-    \ = modint2611;\n  std::vector<mint> hashes;\n  mint base;\n  constexpr RollingHash\
-    \ (const std::string& S, mint _base) : base(_base) {\n    int N = int(S.size());\n\
-    \    hashes.resize(N+1);\n    mint powb = base;\n    for (int i=0; i<N; i++) {\n\
-    \      hashes[i+1] = hashes[i] + powb * mint(S[i]);\n      powb *= base;\n   \
-    \ }\n  }\n\n  constexpr Hash get(int l, int r) const {\n    assert(0 <= l && l\
-    \ <= r && r < int(hashes.size()));\n    mint hash_val = (hashes[r] - hashes[l])*(base.pow(l).inv());\n\
-    \    return Hash(hash_val, base, r-l);\n  }\n\n};\n\n\n\n"
-  code: "#ifndef HARUILIB_LIBRARY_STRING_ROLLING_HASH_HPP\n#define HARUILIB_LIBRARY_STRING_ROLLING_HASH_HPP\n\
-    // https://harui-i.github.io/library/string/rolling-hash.hpp.html\n\n#include\
-    \ <iostream>\n#include <vector>\n#include <string>\n\n#include \"math/modint2611.hpp\"\
-    \n\nstruct Hash {\n  using mint = modint2611;\n  mint hash;\n  mint base;\n  int\
+    \ - 2);\n  }\n\n  static inline modint2611 generate_base() {\n    std::mt19937_64\
+    \ mt(std::chrono::steady_clock::now().time_since_epoch().count());\n    std::uniform_int_distribution<uint64_t>\
+    \ rand(1, mod - 1);\n\n    return modint2611(rand(mt));\n  }\n\n};\n\n} // namespace\
+    \ haruilib\n\n\n#line 11 \"string/rolling_hash.hpp\"\n\nnamespace haruilib {\n\
+    \nstruct Hash {\n  using mint = modint2611;\n  mint hash;\n  mint base;\n  int\
     \ len;\n\n  // \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n  constexpr Hash(mint\
     \ _hash, mint _base, int _len): hash(_hash), base(_base), len(_len) {\n  }\n\n\
     \  // \u6587\u5B57\u5217s\u306E\u30CF\u30C3\u30B7\u30E5\u3092\u8FD4\u3059\n  constexpr\
@@ -118,17 +82,57 @@ data:
     \ powb * mint(S[i]);\n      powb *= base;\n    }\n  }\n\n  constexpr Hash get(int\
     \ l, int r) const {\n    assert(0 <= l && l <= r && r < int(hashes.size()));\n\
     \    mint hash_val = (hashes[r] - hashes[l])*(base.pow(l).inv());\n    return\
-    \ Hash(hash_val, base, r-l);\n  }\n\n};\n\n\n#endif // HARUILIB_LIBRARY_STRING_ROLLING_HASH_HPP\n"
+    \ Hash(hash_val, base, r-l);\n  }\n\n};\n\n} // namespace haruilib\n\n\n"
+  code: "#ifndef HARUILIB_STRING_ROLLING_HASH_HPP\n#define HARUILIB_STRING_ROLLING_HASH_HPP\n\
+    // https://harui-i.github.io/library/string/rolling_hash.hpp.html\n\n#include\
+    \ <cassert>\n#include <iostream>\n#include <vector>\n#include <string>\n\n#include\
+    \ \"math/modint2611.hpp\"\n\nnamespace haruilib {\n\nstruct Hash {\n  using mint\
+    \ = modint2611;\n  mint hash;\n  mint base;\n  int len;\n\n  // \u30B3\u30F3\u30B9\
+    \u30C8\u30E9\u30AF\u30BF\n  constexpr Hash(mint _hash, mint _base, int _len):\
+    \ hash(_hash), base(_base), len(_len) {\n  }\n\n  // \u6587\u5B57\u5217s\u306E\
+    \u30CF\u30C3\u30B7\u30E5\u3092\u8FD4\u3059\n  constexpr Hash(std::string s, mint\
+    \ _base): hash(mint(0)), base(_base) {\n    hash = mint(0);\n    base = _base;\n\
+    \    len = int(s.size());\n\n    mint pow = mint(1);\n    for (int i=0; i<int(s.size());\
+    \ i++){\n      hash += pow * mint(s[i]);\n      pow *= base;\n    }\n  }\n\n \
+    \ // \u6587\u5B57c\u306E\u30CF\u30C3\u30B7\u30E5\u3092\u8FD4\u3059\n  constexpr\
+    \ Hash(char c, mint _base): base(_base) {\n    hash = mint(c) * base;\n    len\
+    \ = 1;\n  }\n\n  // \u6587\u5B57\u5217\u3068\u3057\u3066\u306E\u7D50\u5408\u3092\
+    \u3057\u305F\u3042\u3068\u306EHash\u3092\u8FD4\u3059\n  constexpr Hash& operator+=(const\
+    \ Hash& rhs) {\n    assert(base == rhs.base);\n    hash += base.pow(len) * rhs.hash;\n\
+    \    len += rhs.len;\n    return *this;\n  }\n\n  // \u6587\u5B57\u5217\u3068\u3057\
+    \u3066\u306E\u7D50\u5408\u3092\u3057\u305F\u3042\u3068\u306EHash\u3092\u8FD4\u3059\
+    \n  constexpr Hash& operator+=(const char& c) {\n    hash += base.pow(len) * mint(c);\n\
+    \    len++;\n    return *this;\n  }\n\n  constexpr Hash operator+(const Hash&\
+    \ rhs) const {\n    return Hash(*this) += rhs; \n  }\n\n  constexpr Hash operator+(const\
+    \ char& c) const {\n    return Hash(*this) + c;\n  }\n\n  constexpr bool operator==(const\
+    \ Hash& rhs) const {\n    return len == rhs.len && hash == rhs.hash;\n  }\n\n\
+    \  bool operator<(const Hash& rhs) const {\n    assert(base == rhs.base);\n  \
+    \  if (hash.val() < rhs.hash.val()) return true;\n    if (hash.val() > rhs.hash.val())\
+    \ return false;\n    return len < rhs.len;\n  }\n\n  bool operator>(const Hash&\
+    \ rhs) const {\n    assert(base == rhs.base);\n    if (hash.val() > rhs.hash.val())\
+    \ return false;\n    if (hash.val() < rhs.hash.val()) return true;\n    return\
+    \ len > rhs.len;\n  }\n\n  friend std::ostream& operator<<(std::ostream& os, const\
+    \ Hash& hash) {\n    os << \"Hash{len: \";\n    os << hash.len;\n    os << \"\
+    , hash: \";\n    os << hash.hash.val();\n    os << \", base: \";\n    os << hash.base.val();\n\
+    \    os << \"}\";\n    return os;\n  }\n};\n\nstruct RollingHash {\n  using mint\
+    \ = modint2611;\n  std::vector<mint> hashes;\n  mint base;\n  constexpr RollingHash\
+    \ (const std::string& S, mint _base) : base(_base) {\n    int N = int(S.size());\n\
+    \    hashes.resize(N+1);\n    mint powb = base;\n    for (int i=0; i<N; i++) {\n\
+    \      hashes[i+1] = hashes[i] + powb * mint(S[i]);\n      powb *= base;\n   \
+    \ }\n  }\n\n  constexpr Hash get(int l, int r) const {\n    assert(0 <= l && l\
+    \ <= r && r < int(hashes.size()));\n    mint hash_val = (hashes[r] - hashes[l])*(base.pow(l).inv());\n\
+    \    return Hash(hash_val, base, r-l);\n  }\n\n};\n\n} // namespace haruilib\n\
+    \n#endif // HARUILIB_STRING_ROLLING_HASH_HPP\n"
   dependsOn:
   - math/modint2611.hpp
   isVerificationFile: false
-  path: string/rolling-hash.hpp
+  path: string/rolling_hash.hpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/aoj-alds-1-14-b.test.cpp
-documentation_of: string/rolling-hash.hpp
+documentation_of: string/rolling_hash.hpp
 layout: document
 title: "\u30ED\u30FC\u30EA\u30F3\u30B0\u30CF\u30C3\u30B7\u30E5(Rolling Hash)"
 ---

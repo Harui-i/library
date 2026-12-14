@@ -11,9 +11,10 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
-    - https://harui-i.github.io/library/dp/largest-rectangle-in-a-histogram.hpp.html
-  bundledCode: "#line 1 \"dp/largest-rectangle-in-a-histogram.hpp\"\n\n\n// https://harui-i.github.io/library/dp/largest-rectangle-in-a-histogram.hpp.html\n\
-    #include <stack>\n#include <vector>\n\ntemplate <typename T>\nlong long  largest_reactangle_in_a_histogram(std::vector<T>&\
+    - https://harui-i.github.io/library/dp/largest_rectangle_in_a_histogram.hpp.html
+  bundledCode: "#line 1 \"dp/largest_rectangle_in_a_histogram.hpp\"\n\n\n// https://harui-i.github.io/library/dp/largest_rectangle_in_a_histogram.hpp.html\n\
+    #include <algorithm>\n#include <stack>\n#include <vector>\n\nnamespace haruilib\
+    \ {\n\ntemplate <typename T>\nlong long  largest_reactangle_in_a_histogram(std::vector<T>&\
     \ vec) {\n  int N = vec.size();\n  std::stack<T> st; // \u6700\u5F31\u756A\u9577\
     (\u3092index\u3067\u8868\u3057\u305F)\u5F85\u6A5F\u5217\u306E\u30A4\u30E1\u30FC\
     \u30B8\u3002\u5352\u696D\u306B\u3088\u308B\u5F15\u9000\u304C\u306A\u3044\u305F\
@@ -49,11 +50,13 @@ data:
     \ : st.top();\n    st.push(i);\n  }\n\n  // \u81EA\u5206\u3088\u308A\u5F31\u3044\
     \u5F8C\u8F29\u304C\u5165\u3063\u3066\u6765\u306A\u304B\u3063\u305F\u4EBA\u305F\
     \u3061\u306E\u51E6\u7406\n  while (st.size() > 0) {\n    ridx[st.top()] = N;\n\
-    \    st.pop();\n  }\n\n  ll ans = 0;\n  for(int i=0; i<N; i++) {\n    chmax(ans,\
-    \ (ll)(ridx[i] - (lidx[i] + 1)) * vec[i]);\n  }\n  return ans; \n}\n\n"
+    \    st.pop();\n  }\n\n  long long ans = 0;\n  for(int i=0; i<N; i++) {\n    ans\
+    \ = std::max(ans, (long long)(ridx[i] - (lidx[i] + 1)) * vec[i]);\n  }\n  return\
+    \ ans; \n}\n\n} // namespace haruilib\n\n\n"
   code: "#ifndef HARUILIB_DP_LARGEST_RECTANGLE_IN_A_HISTOGRAM_HPP\n#define HARUILIB_DP_LARGEST_RECTANGLE_IN_A_HISTOGRAM_HPP\n\
-    // https://harui-i.github.io/library/dp/largest-rectangle-in-a-histogram.hpp.html\n\
-    #include <stack>\n#include <vector>\n\ntemplate <typename T>\nlong long  largest_reactangle_in_a_histogram(std::vector<T>&\
+    // https://harui-i.github.io/library/dp/largest_rectangle_in_a_histogram.hpp.html\n\
+    #include <algorithm>\n#include <stack>\n#include <vector>\n\nnamespace haruilib\
+    \ {\n\ntemplate <typename T>\nlong long  largest_reactangle_in_a_histogram(std::vector<T>&\
     \ vec) {\n  int N = vec.size();\n  std::stack<T> st; // \u6700\u5F31\u756A\u9577\
     (\u3092index\u3067\u8868\u3057\u305F)\u5F85\u6A5F\u5217\u306E\u30A4\u30E1\u30FC\
     \u30B8\u3002\u5352\u696D\u306B\u3088\u308B\u5F15\u9000\u304C\u306A\u3044\u305F\
@@ -89,17 +92,18 @@ data:
     \ : st.top();\n    st.push(i);\n  }\n\n  // \u81EA\u5206\u3088\u308A\u5F31\u3044\
     \u5F8C\u8F29\u304C\u5165\u3063\u3066\u6765\u306A\u304B\u3063\u305F\u4EBA\u305F\
     \u3061\u306E\u51E6\u7406\n  while (st.size() > 0) {\n    ridx[st.top()] = N;\n\
-    \    st.pop();\n  }\n\n  ll ans = 0;\n  for(int i=0; i<N; i++) {\n    chmax(ans,\
-    \ (ll)(ridx[i] - (lidx[i] + 1)) * vec[i]);\n  }\n  return ans; \n}\n#endif //HARUILIB_DP_LARGEST_RECTANGLE_IN_A_HISTOGRAM_HPP"
+    \    st.pop();\n  }\n\n  long long ans = 0;\n  for(int i=0; i<N; i++) {\n    ans\
+    \ = std::max(ans, (long long)(ridx[i] - (lidx[i] + 1)) * vec[i]);\n  }\n  return\
+    \ ans; \n}\n\n} // namespace haruilib\n\n#endif // HARUILIB_DP_LARGEST_RECTANGLE_IN_A_HISTOGRAM_HPP"
   dependsOn: []
   isVerificationFile: false
-  path: dp/largest-rectangle-in-a-histogram.hpp
+  path: dp/largest_rectangle_in_a_histogram.hpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/aoj-dpl3-c.test.cpp
-documentation_of: dp/largest-rectangle-in-a-histogram.hpp
+documentation_of: dp/largest_rectangle_in_a_histogram.hpp
 layout: document
 title: "\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0\u5185\u306E\u6700\u5927\u9577\u65B9\u5F62"
 ---

@@ -5,9 +5,6 @@ data:
   - icon: ':warning:'
     path: test/unittest/unittest-template.cpp
     title: test/unittest/unittest-template.cpp
-  - icon: ':warning:'
-    path: test/verify/fps/yosupo-inv-of-formal-power-series-naive-test.cpp
-    title: test/verify/fps/yosupo-inv-of-formal-power-series-naive-test.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: example.test.cpp
@@ -60,6 +57,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/verify/fps/yosupo-inv-of-formal-power-series-fast2.test.cpp
     title: test/verify/fps/yosupo-inv-of-formal-power-series-fast2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/verify/fps/yosupo-inv-of-formal-power-series-naive.test.cpp
+    title: test/verify/fps/yosupo-inv-of-formal-power-series-naive.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/verify/fps/yosupo-inv-of-formal-power-series-sparse.test.cpp
     title: test/verify/fps/yosupo-inv-of-formal-power-series-sparse.test.cpp
@@ -154,17 +154,17 @@ data:
     path: test/verify/yuki-372-itsautomatic.test.cpp
     title: test/verify/yuki-372-itsautomatic.test.cpp
   - icon: ':heavy_check_mark:'
-    path: unabstracted_libs/segment-tree/aoj-dsl-2-a(RMQ).test.cpp
-    title: unabstracted_libs/segment-tree/aoj-dsl-2-a(RMQ).test.cpp
+    path: unabstracted_libs/segment_tree/aoj-dsl-2-a(RMQ).test.cpp
+    title: unabstracted_libs/segment_tree/aoj-dsl-2-a(RMQ).test.cpp
   - icon: ':heavy_check_mark:'
-    path: unabstracted_libs/segment-tree/aoj-dsl-2-b(RSQ).test.cpp
-    title: unabstracted_libs/segment-tree/aoj-dsl-2-b(RSQ).test.cpp
+    path: unabstracted_libs/segment_tree/aoj-dsl-2-b(RSQ).test.cpp
+    title: unabstracted_libs/segment_tree/aoj-dsl-2-b(RSQ).test.cpp
   - icon: ':heavy_check_mark:'
-    path: unabstracted_libs/segment-tree/aoj-dsl-2-d(RUQ).test.cpp
-    title: unabstracted_libs/segment-tree/aoj-dsl-2-d(RUQ).test.cpp
+    path: unabstracted_libs/segment_tree/aoj-dsl-2-d(RUQ).test.cpp
+    title: unabstracted_libs/segment_tree/aoj-dsl-2-d(RUQ).test.cpp
   - icon: ':heavy_check_mark:'
-    path: unabstracted_libs/segment-tree/aoj-dsl-2-e(RAQ).test.cpp
-    title: unabstracted_libs/segment-tree/aoj-dsl-2-e(RAQ).test.cpp
+    path: unabstracted_libs/segment_tree/aoj-dsl-2-e(RAQ).test.cpp
+    title: unabstracted_libs/segment_tree/aoj-dsl-2-e(RAQ).test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -182,23 +182,28 @@ data:
 
     #include <cassert>
 
-    using namespace std;
+
+    namespace haruilib {
+
 
     using ll = long long;
 
-    template<class T> inline bool chmax(T& a, const T& b) {if (a<b) {a=b; return true;}
-    return false;}
+    template<class T, class U> inline bool chmax(T& a, const U& b) {if (a<b) {a=b;
+    return true;} return false;}
 
-    template<class T> inline bool chmin(T& a, const T& b) {if (b<a) {a=b; return true;}
-    return false;}
+    template<class T, class U> inline bool chmin(T& a, const U& b) {if (b<a) {a=b;
+    return true;} return false;}
 
-    const int INTINF = 1000001000;
+    constexpr int INTINF = 1000001000;
 
-    const int INTMAX = 2147483647;
+    constexpr int INTMAX = 2147483647;
 
-    const ll LLMAX = 9223372036854775807;
+    constexpr ll LLMAX = 9223372036854775807LL;
 
-    const ll LLINF = 1000000000000000000;
+    constexpr ll LLINF = 1000000000000000000LL;
+
+
+    } // namespace haruilib
 
 
 
@@ -214,89 +219,94 @@ data:
 
     #include <cassert>
 
-    using namespace std;
+
+    namespace haruilib {
+
 
     using ll = long long;
 
-    template<class T> inline bool chmax(T& a, const T& b) {if (a<b) {a=b; return true;}
-    return false;}
+    template<class T, class U> inline bool chmax(T& a, const U& b) {if (a<b) {a=b;
+    return true;} return false;}
 
-    template<class T> inline bool chmin(T& a, const T& b) {if (b<a) {a=b; return true;}
-    return false;}
+    template<class T, class U> inline bool chmin(T& a, const U& b) {if (b<a) {a=b;
+    return true;} return false;}
 
-    const int INTINF = 1000001000;
+    constexpr int INTINF = 1000001000;
 
-    const int INTMAX = 2147483647;
+    constexpr int INTMAX = 2147483647;
 
-    const ll LLMAX = 9223372036854775807;
+    constexpr ll LLMAX = 9223372036854775807LL;
 
-    const ll LLINF = 1000000000000000000;
+    constexpr ll LLINF = 1000000000000000000LL;
 
 
-    #endif
+    } // namespace haruilib
+
+
+    #endif // HARUILIB_TEMPLATE_TEMPLATE_HPP
 
     '
   dependsOn: []
   isVerificationFile: false
   path: template/template.hpp
   requiredBy:
-  - test/verify/fps/yosupo-inv-of-formal-power-series-naive-test.cpp
   - test/unittest/unittest-template.cpp
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - example.test.cpp
-  - test/verify/yosupo-tree-diameter.test.cpp
-  - test/verify/yosupo-vertex-add-subtree-sum.test.cpp
-  - test/verify/aoj-grl-1b.test.cpp
-  - test/verify/yosupo-shortest-path.test.cpp
-  - test/verify/aoj-0560.test.cpp
-  - test/verify/yosupo-point-add-range-sum.test.cpp
-  - test/verify/yosupo-vertex-set-path-composite.test.cpp
-  - test/verify/yosupo-deque-operate-all-composite.test.cpp
-  - test/verify/convolution/yosupo-lcm-convolution.test.cpp
-  - test/verify/convolution/yosupo-gcd-convolution.test.cpp
-  - test/verify/convolution/yosupo-normal-convolution.test.cpp
-  - test/verify/convolution/yosupo-and-convolution.test.cpp
-  - test/verify/aoj-alds-1-14-b.test.cpp
-  - test/verify/fps/yosupo-pow-of-formal-power-series-sparse.test.cpp
-  - test/verify/fps/yosupo-sqrt-of-formal-power-series.test.cpp
+  - test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp
+  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
+  - test/unittest/unittest-normal-distribution.test.cpp
+  - test/verify/aoj-0570.test.cpp
+  - test/verify/yosupo-queue-operate-all-composite.test.cpp
   - test/verify/fps/yosupo-pow-of-formal-power-series.test.cpp
-  - test/verify/fps/yosupo-inv-of-formal-power-series-sparse.test.cpp
-  - test/verify/fps/yosupo-exp-of-formal-power-series.test.cpp
+  - test/verify/fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
   - test/verify/fps/yosupo-kth-term-of-linearly-recurrent-sequence-bm.test.cpp
   - test/verify/fps/yosupo-division-of-polynomials.test.cpp
   - test/verify/fps/yosupo-log-of-formal-power-series-sparse.test.cpp
+  - test/verify/fps/yosupo-inv-of-formal-power-series-sparse.test.cpp
+  - test/verify/fps/yosupo-exp-of-formal-power-series.test.cpp
   - test/verify/fps/yosupo-inv-of-formal-power-series-fast2.test.cpp
-  - test/verify/fps/yosupo-log-of-formal-power-series.test.cpp
+  - test/verify/fps/yosupo-sqrt-of-formal-power-series.test.cpp
   - test/verify/fps/yosupo-kth-term-of-linearly-recurrent-sequence.test.cpp
-  - test/verify/fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
-  - test/verify/aoj-0570.test.cpp
-  - test/verify/yosupo-queue-operate-all-composite.test.cpp
+  - test/verify/fps/yosupo-pow-of-formal-power-series-sparse.test.cpp
+  - test/verify/fps/yosupo-log-of-formal-power-series.test.cpp
+  - test/verify/fps/yosupo-inv-of-formal-power-series-naive.test.cpp
+  - test/verify/aoj-dpl3-c.test.cpp
+  - test/verify/yosupo-deque-operate-all-composite.test.cpp
+  - test/verify/aoj-0560.test.cpp
+  - test/verify/aoj-alds-1-14-b.test.cpp
+  - test/verify/yosupo-tree-diameter.test.cpp
   - test/verify/yosupo-general-weighted-matching.test.cpp
-  - test/verify/structure/aoj-dsl1-b.test.cpp
-  - test/verify/structure/yosupo-rectangle-sum.test.cpp
-  - test/verify/structure/yosupo-rectangle-add-point-get.test.cpp
-  - test/verify/math/yosupo-sqrt-mod.test.cpp
-  - test/verify/math/matrix/yosupo-inverse-of-matrix.test.cpp
+  - test/verify/yosupo-vertex-set-path-composite.test.cpp
+  - test/verify/math/yosupo-primality-test.test.cpp
+  - test/verify/math/yosupo-addition-of-big-integers.test.cpp
+  - test/verify/math/yosupo-division-of-big-integers.test.cpp
   - test/verify/math/matrix/yosupo-rank-of-matrix.test.cpp
   - test/verify/math/matrix/yosupo-linear-equation.test.cpp
   - test/verify/math/matrix/yosupo-matrix-product.test.cpp
+  - test/verify/math/matrix/yosupo-inverse-of-matrix.test.cpp
   - test/verify/math/matrix/yosupo-pow-of-matrix.test.cpp
-  - test/verify/math/yosupo-division-of-big-integers.test.cpp
+  - test/verify/math/yosupo-sqrt-mod.test.cpp
   - test/verify/math/yosupo-multiplication-of-big-integers.test.cpp
-  - test/verify/math/yosupo-primality-test.test.cpp
-  - test/verify/math/yosupo-addition-of-big-integers.test.cpp
+  - test/verify/yosupo-vertex-add-subtree-sum.test.cpp
   - test/verify/yuki-372-itsautomatic.test.cpp
-  - test/verify/aoj-dpl3-c.test.cpp
+  - test/verify/aoj-grl-1b.test.cpp
   - test/verify/yosupo-vertex-add-path-sum.test.cpp
-  - test/unittest/unittest-multiple-divisor-moebius-transform.test.cpp
-  - test/unittest/unittest-normal-distribution.test.cpp
-  - test/unittest/unittest-normal-distribution-accuracy.test.cpp
-  - unabstracted_libs/segment-tree/aoj-dsl-2-a(RMQ).test.cpp
-  - unabstracted_libs/segment-tree/aoj-dsl-2-e(RAQ).test.cpp
-  - unabstracted_libs/segment-tree/aoj-dsl-2-d(RUQ).test.cpp
-  - unabstracted_libs/segment-tree/aoj-dsl-2-b(RSQ).test.cpp
+  - test/verify/convolution/yosupo-lcm-convolution.test.cpp
+  - test/verify/convolution/yosupo-normal-convolution.test.cpp
+  - test/verify/convolution/yosupo-and-convolution.test.cpp
+  - test/verify/convolution/yosupo-gcd-convolution.test.cpp
+  - test/verify/structure/yosupo-rectangle-add-point-get.test.cpp
+  - test/verify/structure/aoj-dsl1-b.test.cpp
+  - test/verify/structure/yosupo-rectangle-sum.test.cpp
+  - test/verify/yosupo-shortest-path.test.cpp
+  - test/verify/yosupo-point-add-range-sum.test.cpp
+  - unabstracted_libs/segment_tree/aoj-dsl-2-b(RSQ).test.cpp
+  - unabstracted_libs/segment_tree/aoj-dsl-2-e(RAQ).test.cpp
+  - unabstracted_libs/segment_tree/aoj-dsl-2-d(RUQ).test.cpp
+  - unabstracted_libs/segment_tree/aoj-dsl-2-a(RMQ).test.cpp
 documentation_of: template/template.hpp
 layout: document
 redirect_from:

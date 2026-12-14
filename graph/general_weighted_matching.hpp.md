@@ -242,12 +242,13 @@ data:
     \ mate(n, -1);\n    long long total = 0;\n    for (int i = 1; i <= N; i++) {\n\
     \      if (match[i] && match[i] <= N) mate[i - 1] = match[i] - 1;\n    }\n   \
     \ for (int i = 0; i < n; i++) {\n      if (mate[i] > i) total += w[i][mate[i]];\n\
-    \    }\n    return {total, mate};\n  }\n};\n\n} // namespace haruilib\n\n#endif\n"
+    \    }\n    return {total, mate};\n  }\n};\n\n} // namespace haruilib\n\n#endif\
+    \ // HARUILIB_GRAPH_GENERAL_WEIGHTED_MATCHING_HPP\n"
   dependsOn: []
   isVerificationFile: false
   path: graph/general_weighted_matching.hpp
   requiredBy: []
-  timestamp: '2026-11-07 16:55:14+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/yosupo-general-weighted-matching.test.cpp

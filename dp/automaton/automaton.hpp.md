@@ -21,14 +21,14 @@ data:
     - https://harui-i.github.io/library/dp/automaton/automaton.hpp.html
   bundledCode: "#line 1 \"dp/automaton/automaton.hpp\"\n\n\n// https://harui-i.github.io/library/dp/automaton/automaton.hpp.html\n\
     \n#include <functional>\n#include <memory>\n#include <string>\n#include <unordered_map>\n\
-    #include <utility>\n#include <vector>\n\ntemplate <typename Alphabet = int>\n\
-    struct Dfa {\n  using alphabet_type = Alphabet;\n  using state_type = int;\n\n\
-    \  virtual int state_count() const = 0;\n  virtual int initial_state() const =\
-    \ 0;\n  virtual int next_state(int state, Alphabet c) const = 0;\n  virtual bool\
-    \ accept(int state) const = 0;\n  virtual ~Dfa() = default;\n};\n\ntemplate <typename\
-    \ Alphabet = int>\nusing DfaPtr = std::shared_ptr<Dfa<Alphabet>>;\n\ntemplate\
-    \ <typename Alphabet = int>\nclass ProductPolicyDfa : public Dfa<Alphabet> {\n\
-    \  std::vector<DfaPtr<Alphabet>> dfas;\n  std::vector<int> base;\n  int states;\n\
+    #include <utility>\n#include <vector>\n\nnamespace haruilib {\n\ntemplate <typename\
+    \ Alphabet = int>\nstruct Dfa {\n  using alphabet_type = Alphabet;\n  using state_type\
+    \ = int;\n\n  virtual int state_count() const = 0;\n  virtual int initial_state()\
+    \ const = 0;\n  virtual int next_state(int state, Alphabet c) const = 0;\n  virtual\
+    \ bool accept(int state) const = 0;\n  virtual ~Dfa() = default;\n};\n\ntemplate\
+    \ <typename Alphabet = int>\nusing DfaPtr = std::shared_ptr<Dfa<Alphabet>>;\n\n\
+    template <typename Alphabet = int>\nclass ProductPolicyDfa : public Dfa<Alphabet>\
+    \ {\n  std::vector<DfaPtr<Alphabet>> dfas;\n  std::vector<int> base;\n  int states;\n\
     \  std::function<bool(const std::vector<bool>&)> policy;\n\npublic:\n  ProductPolicyDfa(std::vector<DfaPtr<Alphabet>>\
     \ dfas,\n                   std::function<bool(const std::vector<bool>&)> policy)\n\
     \      : dfas(std::move(dfas)), states(1), policy(std::move(policy)) {\n    base.resize(this->dfas.size());\n\
@@ -98,18 +98,18 @@ data:
     \  }\n\n  bool accept(int state) const override {\n    auto [started, inner_state]\
     \ = decode(state);\n    if(started) return inner->accept(inner_state);\n\n   \
     \ int zero_state = inner->next_state(inner->initial_state(), zero);\n    return\
-    \ inner->accept(zero_state);\n  }\n};\n\n\n"
+    \ inner->accept(zero_state);\n  }\n};\n\n} // namespace haruilib\n\n\n"
   code: "#ifndef HARUILIB_DP_AUTOMATON_AUTOMATON_HPP\n#define HARUILIB_DP_AUTOMATON_AUTOMATON_HPP\n\
     // https://harui-i.github.io/library/dp/automaton/automaton.hpp.html\n\n#include\
     \ <functional>\n#include <memory>\n#include <string>\n#include <unordered_map>\n\
-    #include <utility>\n#include <vector>\n\ntemplate <typename Alphabet = int>\n\
-    struct Dfa {\n  using alphabet_type = Alphabet;\n  using state_type = int;\n\n\
-    \  virtual int state_count() const = 0;\n  virtual int initial_state() const =\
-    \ 0;\n  virtual int next_state(int state, Alphabet c) const = 0;\n  virtual bool\
-    \ accept(int state) const = 0;\n  virtual ~Dfa() = default;\n};\n\ntemplate <typename\
-    \ Alphabet = int>\nusing DfaPtr = std::shared_ptr<Dfa<Alphabet>>;\n\ntemplate\
-    \ <typename Alphabet = int>\nclass ProductPolicyDfa : public Dfa<Alphabet> {\n\
-    \  std::vector<DfaPtr<Alphabet>> dfas;\n  std::vector<int> base;\n  int states;\n\
+    #include <utility>\n#include <vector>\n\nnamespace haruilib {\n\ntemplate <typename\
+    \ Alphabet = int>\nstruct Dfa {\n  using alphabet_type = Alphabet;\n  using state_type\
+    \ = int;\n\n  virtual int state_count() const = 0;\n  virtual int initial_state()\
+    \ const = 0;\n  virtual int next_state(int state, Alphabet c) const = 0;\n  virtual\
+    \ bool accept(int state) const = 0;\n  virtual ~Dfa() = default;\n};\n\ntemplate\
+    \ <typename Alphabet = int>\nusing DfaPtr = std::shared_ptr<Dfa<Alphabet>>;\n\n\
+    template <typename Alphabet = int>\nclass ProductPolicyDfa : public Dfa<Alphabet>\
+    \ {\n  std::vector<DfaPtr<Alphabet>> dfas;\n  std::vector<int> base;\n  int states;\n\
     \  std::function<bool(const std::vector<bool>&)> policy;\n\npublic:\n  ProductPolicyDfa(std::vector<DfaPtr<Alphabet>>\
     \ dfas,\n                   std::function<bool(const std::vector<bool>&)> policy)\n\
     \      : dfas(std::move(dfas)), states(1), policy(std::move(policy)) {\n    base.resize(this->dfas.size());\n\
@@ -179,13 +179,14 @@ data:
     \  }\n\n  bool accept(int state) const override {\n    auto [started, inner_state]\
     \ = decode(state);\n    if(started) return inner->accept(inner_state);\n\n   \
     \ int zero_state = inner->next_state(inner->initial_state(), zero);\n    return\
-    \ inner->accept(zero_state);\n  }\n};\n\n#endif\n"
+    \ inner->accept(zero_state);\n  }\n};\n\n} // namespace haruilib\n\n#endif //\
+    \ HARUILIB_DP_AUTOMATON_AUTOMATON_HPP\n"
   dependsOn: []
   isVerificationFile: false
   path: dp/automaton/automaton.hpp
   requiredBy:
   - dp/automaton/remainder.hpp
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/aoj-0570.test.cpp

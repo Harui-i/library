@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: dp/largest-rectangle-in-a-histogram.hpp
+    path: dp/largest_rectangle_in_a_histogram.hpp
     title: "\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0\u5185\u306E\u6700\u5927\u9577\u65B9\
       \u5F62"
   - icon: ':heavy_check_mark:'
@@ -20,14 +20,16 @@ data:
     - https://onlinejudge.u-aizu.ac.jp/courses/library/7/DPL/all/DPL_3_C
   bundledCode: "#line 1 \"test/verify/aoj-dpl3-c.test.cpp\"\n#define PROBLEM \"https://onlinejudge.u-aizu.ac.jp/courses/library/7/DPL/all/DPL_3_C\"\
     \n\n#line 1 \"template/template.hpp\"\n\n\n// https://harui-i.github.io/library/template/template.hpp.html\n\
-    \n#include <iostream>\n#include <cassert>\nusing namespace std;\nusing ll = long\
-    \ long;\ntemplate<class T> inline bool chmax(T& a, const T& b) {if (a<b) {a=b;\
-    \ return true;} return false;}\ntemplate<class T> inline bool chmin(T& a, const\
-    \ T& b) {if (b<a) {a=b; return true;} return false;}\nconst int INTINF = 1000001000;\n\
-    const int INTMAX = 2147483647;\nconst ll LLMAX = 9223372036854775807;\nconst ll\
-    \ LLINF = 1000000000000000000;\n\n\n#line 1 \"dp/largest-rectangle-in-a-histogram.hpp\"\
-    \n\n\n// https://harui-i.github.io/library/dp/largest-rectangle-in-a-histogram.hpp.html\n\
-    #include <stack>\n#include <vector>\n\ntemplate <typename T>\nlong long  largest_reactangle_in_a_histogram(std::vector<T>&\
+    \n#include <iostream>\n#include <cassert>\n\nnamespace haruilib {\n\nusing ll\
+    \ = long long;\ntemplate<class T, class U> inline bool chmax(T& a, const U& b)\
+    \ {if (a<b) {a=b; return true;} return false;}\ntemplate<class T, class U> inline\
+    \ bool chmin(T& a, const U& b) {if (b<a) {a=b; return true;} return false;}\n\
+    constexpr int INTINF = 1000001000;\nconstexpr int INTMAX = 2147483647;\nconstexpr\
+    \ ll LLMAX = 9223372036854775807LL;\nconstexpr ll LLINF = 1000000000000000000LL;\n\
+    \n} // namespace haruilib\n\n\n#line 1 \"dp/largest_rectangle_in_a_histogram.hpp\"\
+    \n\n\n// https://harui-i.github.io/library/dp/largest_rectangle_in_a_histogram.hpp.html\n\
+    #include <algorithm>\n#include <stack>\n#include <vector>\n\nnamespace haruilib\
+    \ {\n\ntemplate <typename T>\nlong long  largest_reactangle_in_a_histogram(std::vector<T>&\
     \ vec) {\n  int N = vec.size();\n  std::stack<T> st; // \u6700\u5F31\u756A\u9577\
     (\u3092index\u3067\u8868\u3057\u305F)\u5F85\u6A5F\u5217\u306E\u30A4\u30E1\u30FC\
     \u30B8\u3002\u5352\u696D\u306B\u3088\u308B\u5F15\u9000\u304C\u306A\u3044\u305F\
@@ -63,23 +65,24 @@ data:
     \ : st.top();\n    st.push(i);\n  }\n\n  // \u81EA\u5206\u3088\u308A\u5F31\u3044\
     \u5F8C\u8F29\u304C\u5165\u3063\u3066\u6765\u306A\u304B\u3063\u305F\u4EBA\u305F\
     \u3061\u306E\u51E6\u7406\n  while (st.size() > 0) {\n    ridx[st.top()] = N;\n\
-    \    st.pop();\n  }\n\n  ll ans = 0;\n  for(int i=0; i<N; i++) {\n    chmax(ans,\
-    \ (ll)(ridx[i] - (lidx[i] + 1)) * vec[i]);\n  }\n  return ans; \n}\n\n#line 5\
-    \ \"test/verify/aoj-dpl3-c.test.cpp\"\n\nint main() {\n  int N; cin >> N;\n  vector<int>h(N);\
-    \ for(int i=0; i<N; i++) cin >> h[i];\n  cout << largest_reactangle_in_a_histogram<int>(h)\
+    \    st.pop();\n  }\n\n  long long ans = 0;\n  for(int i=0; i<N; i++) {\n    ans\
+    \ = std::max(ans, (long long)(ridx[i] - (lidx[i] + 1)) * vec[i]);\n  }\n  return\
+    \ ans; \n}\n\n} // namespace haruilib\n\n\n#line 5 \"test/verify/aoj-dpl3-c.test.cpp\"\
+    \nusing namespace std;\nusing namespace haruilib;\n\nint main() {\n  int N; cin\
+    \ >> N;\n  vector<int>h(N); for(int i=0; i<N; i++) cin >> h[i];\n  cout << largest_reactangle_in_a_histogram<int>(h)\
     \ << endl;\n}\n"
   code: "#define PROBLEM \"https://onlinejudge.u-aizu.ac.jp/courses/library/7/DPL/all/DPL_3_C\"\
-    \n\n#include \"template/template.hpp\"\n#include \"dp/largest-rectangle-in-a-histogram.hpp\"\
-    \n\nint main() {\n  int N; cin >> N;\n  vector<int>h(N); for(int i=0; i<N; i++)\
-    \ cin >> h[i];\n  cout << largest_reactangle_in_a_histogram<int>(h) << endl;\n\
-    }"
+    \n\n#include \"template/template.hpp\"\n#include \"dp/largest_rectangle_in_a_histogram.hpp\"\
+    \nusing namespace std;\nusing namespace haruilib;\n\nint main() {\n  int N; cin\
+    \ >> N;\n  vector<int>h(N); for(int i=0; i<N; i++) cin >> h[i];\n  cout << largest_reactangle_in_a_histogram<int>(h)\
+    \ << endl;\n}"
   dependsOn:
   - template/template.hpp
-  - dp/largest-rectangle-in-a-histogram.hpp
+  - dp/largest_rectangle_in_a_histogram.hpp
   isVerificationFile: true
   path: test/verify/aoj-dpl3-c.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 23:49:45+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/verify/aoj-dpl3-c.test.cpp

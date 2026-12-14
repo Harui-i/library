@@ -20,12 +20,13 @@ data:
   bundledCode: "#line 1 \"test/verify/yosupo-general-weighted-matching.test.cpp\"\n\
     #define PROBLEM \"https://judge.yosupo.jp/problem/general_weighted_matching\"\n\
     \n#line 1 \"template/template.hpp\"\n\n\n// https://harui-i.github.io/library/template/template.hpp.html\n\
-    \n#include <iostream>\n#include <cassert>\nusing namespace std;\nusing ll = long\
-    \ long;\ntemplate<class T> inline bool chmax(T& a, const T& b) {if (a<b) {a=b;\
-    \ return true;} return false;}\ntemplate<class T> inline bool chmin(T& a, const\
-    \ T& b) {if (b<a) {a=b; return true;} return false;}\nconst int INTINF = 1000001000;\n\
-    const int INTMAX = 2147483647;\nconst ll LLMAX = 9223372036854775807;\nconst ll\
-    \ LLINF = 1000000000000000000;\n\n\n#line 1 \"graph/general_weighted_matching.hpp\"\
+    \n#include <iostream>\n#include <cassert>\n\nnamespace haruilib {\n\nusing ll\
+    \ = long long;\ntemplate<class T, class U> inline bool chmax(T& a, const U& b)\
+    \ {if (a<b) {a=b; return true;} return false;}\ntemplate<class T, class U> inline\
+    \ bool chmin(T& a, const U& b) {if (b<a) {a=b; return true;} return false;}\n\
+    constexpr int INTINF = 1000001000;\nconstexpr int INTMAX = 2147483647;\nconstexpr\
+    \ ll LLMAX = 9223372036854775807LL;\nconstexpr ll LLINF = 1000000000000000000LL;\n\
+    \n} // namespace haruilib\n\n\n#line 1 \"graph/general_weighted_matching.hpp\"\
     \n\n\n// https://harui-i.github.io/library/graph/general_weighted_matching.hpp.html\n\
     \n#include <algorithm>\n#include <functional>\n#include <limits>\n#include <queue>\n\
     #include <utility>\n#include <vector>\n\nnamespace haruilib {\n\nstruct GeneralWeightedMatching\
@@ -141,32 +142,32 @@ data:
     \      if (match[i] && match[i] <= N) mate[i - 1] = match[i] - 1;\n    }\n   \
     \ for (int i = 0; i < n; i++) {\n      if (mate[i] > i) total += w[i][mate[i]];\n\
     \    }\n    return {total, mate};\n  }\n};\n\n} // namespace haruilib\n\n\n#line\
-    \ 5 \"test/verify/yosupo-general-weighted-matching.test.cpp\"\n\nint main() {\n\
-    \  ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);\n\n  int N, M; cin >> N >>\
-    \ M;\n  haruilib::GeneralWeightedMatching wm(N);\n  for (int i = 0; i < M; i++)\
-    \ {\n    int u, v;\n    long long w;\n    cin >> u >> v >> w;\n    wm.add_edge(u,\
-    \ v, w);\n  }\n\n  auto ans = wm.solve();\n  vector<pair<int, int>> edges;\n \
-    \ for (int i = 0; i < N; i++) {\n    if (ans.second[i] != -1 && i < ans.second[i])\
-    \ edges.emplace_back(i, ans.second[i]);\n  }\n\n  cout << edges.size() << \" \"\
-    \ << ans.first << \"\\n\";\n  for (auto [u, v] : edges) {\n    cout << u << \"\
-    \ \" << v << \"\\n\";\n  }\n  return 0;\n}\n"
+    \ 5 \"test/verify/yosupo-general-weighted-matching.test.cpp\"\nusing namespace\
+    \ std;\nusing namespace haruilib;\n\nint main() {\n  ios::sync_with_stdio(0);\
+    \ cin.tie(0); cout.tie(0);\n\n  int N, M; cin >> N >> M;\n  haruilib::GeneralWeightedMatching\
+    \ wm(N);\n  for (int i = 0; i < M; i++) {\n    int u, v;\n    long long w;\n \
+    \   cin >> u >> v >> w;\n    wm.add_edge(u, v, w);\n  }\n\n  auto ans = wm.solve();\n\
+    \  vector<pair<int, int>> edges;\n  for (int i = 0; i < N; i++) {\n    if (ans.second[i]\
+    \ != -1 && i < ans.second[i]) edges.emplace_back(i, ans.second[i]);\n  }\n\n \
+    \ cout << edges.size() << \" \" << ans.first << \"\\n\";\n  for (auto [u, v] :\
+    \ edges) {\n    cout << u << \" \" << v << \"\\n\";\n  }\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/general_weighted_matching\"\
     \n\n#include \"template/template.hpp\"\n#include \"graph/general_weighted_matching.hpp\"\
-    \n\nint main() {\n  ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);\n\n  int\
-    \ N, M; cin >> N >> M;\n  haruilib::GeneralWeightedMatching wm(N);\n  for (int\
-    \ i = 0; i < M; i++) {\n    int u, v;\n    long long w;\n    cin >> u >> v >>\
-    \ w;\n    wm.add_edge(u, v, w);\n  }\n\n  auto ans = wm.solve();\n  vector<pair<int,\
-    \ int>> edges;\n  for (int i = 0; i < N; i++) {\n    if (ans.second[i] != -1 &&\
-    \ i < ans.second[i]) edges.emplace_back(i, ans.second[i]);\n  }\n\n  cout << edges.size()\
-    \ << \" \" << ans.first << \"\\n\";\n  for (auto [u, v] : edges) {\n    cout <<\
-    \ u << \" \" << v << \"\\n\";\n  }\n  return 0;\n}\n"
+    \nusing namespace std;\nusing namespace haruilib;\n\nint main() {\n  ios::sync_with_stdio(0);\
+    \ cin.tie(0); cout.tie(0);\n\n  int N, M; cin >> N >> M;\n  haruilib::GeneralWeightedMatching\
+    \ wm(N);\n  for (int i = 0; i < M; i++) {\n    int u, v;\n    long long w;\n \
+    \   cin >> u >> v >> w;\n    wm.add_edge(u, v, w);\n  }\n\n  auto ans = wm.solve();\n\
+    \  vector<pair<int, int>> edges;\n  for (int i = 0; i < N; i++) {\n    if (ans.second[i]\
+    \ != -1 && i < ans.second[i]) edges.emplace_back(i, ans.second[i]);\n  }\n\n \
+    \ cout << edges.size() << \" \" << ans.first << \"\\n\";\n  for (auto [u, v] :\
+    \ edges) {\n    cout << u << \" \" << v << \"\\n\";\n  }\n  return 0;\n}\n"
   dependsOn:
   - template/template.hpp
   - graph/general_weighted_matching.hpp
   isVerificationFile: true
   path: test/verify/yosupo-general-weighted-matching.test.cpp
   requiredBy: []
-  timestamp: '2026-11-07 16:55:14+09:00'
+  timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/verify/yosupo-general-weighted-matching.test.cpp
