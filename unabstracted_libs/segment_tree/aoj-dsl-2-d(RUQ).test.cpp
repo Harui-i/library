@@ -13,7 +13,7 @@ int get(int k) {
   k += sz;
   int ret = INTMAX;
   int current_time = 0;
-  while (k > 1) {
+  while (k > 0) {
     if (dat[k].second > current_time) {
       ret = dat[k].first;
       current_time = dat[k].second;

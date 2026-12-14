@@ -12,7 +12,7 @@ int sz;
 int get(int k) {
   k += sz;
   int ret = 0;
-  while (k > 1) {
+  while (k > 0) {
     ret += dat[k];
     k /= 2;
   }
