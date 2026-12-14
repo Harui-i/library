@@ -6,6 +6,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/verify/yosupo-general-weighted-matching.test.cpp
     title: test/verify/yosupo-general-weighted-matching.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/verify/yosupo-general_matching.test.cpp
+    title: test/verify/yosupo-general_matching.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -252,6 +255,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/verify/yosupo-general-weighted-matching.test.cpp
+  - test/verify/yosupo-general_matching.test.cpp
 documentation_of: graph/general_weighted_matching.hpp
 layout: document
 title: General Weighted Matching
