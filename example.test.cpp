@@ -2,6 +2,8 @@
 #include "template/template.hpp"
 #include <vector>
 #include <algorithm>
+using namespace std;
+using namespace haruilib;
 
 int main() {
   ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);

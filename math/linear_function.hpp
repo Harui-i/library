@@ -1,6 +1,8 @@
-#ifndef HARUILIB_LINEAR_FUNCTION_HPP
-#define HARUILIB_LINEAR_FUNCTION_HPP
+#ifndef HARUILIB_MATH_LINEAR_FUNCTION_HPP
+#define HARUILIB_MATH_LINEAR_FUNCTION_HPP
 // https://harui-i.github.io/library/math/linear_function.hpp.html
+
+namespace haruilib {
 
 template <typename T>
 struct LinearFunction {
@@ -38,5 +40,6 @@ struct LinearFunction {
 
 };
 
+} // namespace haruilib
 
-#endif // HARUILIB_LINEAR_FUNCTION_HPP
+#endif // HARUILIB_MATH_LINEAR_FUNCTION_HPP

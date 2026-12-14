@@ -2,6 +2,7 @@
 #define HARUILIB_STRUCTURE_TRIPLE_HPP
 // https://harui-i.github.io/library/structure/triple.hpp.html
 
+#include <compare>
 #include <cstddef>
 #include <tuple>
 #include <type_traits>

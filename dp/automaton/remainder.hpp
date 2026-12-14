@@ -4,6 +4,8 @@
 
 #include "dp/automaton/automaton.hpp"
 
+namespace haruilib {
+
 class DecimalRemainderDfa : public Dfa<int> {
   int mod;
 
@@ -29,4 +31,6 @@ public:
 
 using RemainderAutomaton = DecimalRemainderDfa;
 
-#endif
+} // namespace haruilib
+
+#endif // HARUILIB_DP_AUTOMATON_REMAINDER_HPP

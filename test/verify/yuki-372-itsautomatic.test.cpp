@@ -4,6 +4,8 @@
 #include "math/modint.hpp"
 #include "dp/automaton/remainder.hpp"
 #include <vector>
+using namespace std;
+using namespace haruilib;
 
 using mint = modint1000000007;
 

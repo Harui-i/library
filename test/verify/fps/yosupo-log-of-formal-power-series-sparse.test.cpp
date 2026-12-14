@@ -1,10 +1,12 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/log_of_formal_power_series_sparse"
 
-#include "formal-power-series/formal-power-series.hpp"
-#include "formal-power-series/fps-998.hpp"
-#include "formal-power-series/fps-sparse.hpp"
+#include "formal_power_series/formal_power_series.hpp"
+#include "formal_power_series/fps_998.hpp"
+#include "formal_power_series/fps_sparse.hpp"
 #include "math/modint.hpp"
 #include "template/template.hpp"
+using namespace std;
+using namespace haruilib;
 
 using mint = modint998244353;
 

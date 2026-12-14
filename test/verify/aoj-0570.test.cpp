@@ -7,6 +7,8 @@
 #include <memory>
 #include <string>
 #include <vector>
+using namespace std;
+using namespace haruilib;
 
 using mint = modint<10000>;
 

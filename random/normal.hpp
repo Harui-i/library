@@ -1,13 +1,19 @@
 #ifndef HARUILIB_RANDOM_NORMAL_HPP
 #define HARUILIB_RANDOM_NORMAL_HPP
 
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <numbers>
 #include <optional>
-#include "debug.hpp"
+#include <random>
 
 namespace haruilib {
 
 constexpr double f(double x) {
-  return exp(-1.0 * (x * x) / 2.0);
+  return std::exp(-1.0 * (x * x) / 2.0);
 }
 
 // f(x) = yなるxを求める
@@ -27,7 +33,7 @@ constexpr double finv(double y) {
   for (int i=0; i<100; i++) {
     double x_mid = (x_low + x_high) / 2.0;
 
-    if (abs(f(x_mid) - y) < EPS) break;
+    if (std::abs(f(x_mid) - y) < EPS) break;
     if (f(x_mid) <= y) {
       x_high = x_mid;
     }
@@ -53,7 +59,7 @@ constexpr double AREA_R = 3.6541528853;
 //　領域の体積(Ziggurat法では \forall i \in {0,1, \dots, n-1} Vol(R_i) = v となるようにする)
 // v = rf(r) + \int_r^\infty f(x) dx
 // f(x) = exp(-x^2/2)
-constexpr double AREA_V = AREA_R * f(AREA_R) + sqrt(std::numbers::pi / 2.0) * (1.0 - erf(AREA_R / sqrt(2.0)));
+constexpr double AREA_V = AREA_R * f(AREA_R) + std::sqrt(std::numbers::pi / 2.0) * (1.0 - std::erf(AREA_R / std::sqrt(2.0)));
 
 // Ziggurat法のブロックの境界の配列を計算する
 // コンパイル時に前計算をすることで圧倒的成長
@@ -106,7 +112,7 @@ private:
     // [0,1)にスケールする
     // doubleは[0,2^53)の整数は正確に表せるがそれより大きいと区別できないことがあるので
     constexpr int available_bits = 64 - AREA_N_BITS - 1;
-    constexpr int uniform_bits = min(available_bits, 53);
+    constexpr int uniform_bits = std::min(available_bits, 53);
     double u_1 = double(u>>(64-uniform_bits)) / double(uint64_t{1} << uniform_bits);
     assert(0 <=u_1 && u_1 < 1.0);
     double u_abs = (i < AREA_N - 1 ? xs[i+1] : AREA_V / f(AREA_R)) * u_1; 
@@ -116,7 +122,7 @@ private:
 
     
     if (i != AREA_N -1) {
-      double u2 = double(rng()) / double(mt19937_64::max());
+      double u2 = double(rng()) / double(std::mt19937_64::max());
       //　採択
       if (u2 * (f(xs[i]) - f(xs[i+1])) <= f(u_abs) - f(xs[i+1])) {
         return is_neg == 0 ? u_abs : -u_abs;
@@ -148,9 +154,9 @@ private:
 
   // x>= AREA_Rの分布をサンプルする　棄却採択
   std::optional<double> try_sample_tail() {
-    double u1 = double(rng()) / double(mt19937_64::max());
-    double u2 = double(rng()) / double(mt19937_64::max());
-    double x = sqrt(AREA_R*AREA_R - 2.0 * log(1 - u1));
+    double u1 = double(rng()) / double(std::mt19937_64::max());
+    double u2 = double(rng()) / double(std::mt19937_64::max());
+    double x = std::sqrt(AREA_R*AREA_R - 2.0 * std::log(1 - u1));
 
     if (x * u2 <= AREA_R) return x;
     else return std::nullopt;

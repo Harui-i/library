@@ -2,6 +2,10 @@
 #define HARUILIB_MATH_COUNT_BY_REMAINDER_HPP
 // https://harui-i.github.io/library/math/count_by_remainder.hpp.html
 
+#include <cassert>
+
+namespace haruilib {
+
 template <typename T= long long>
 // l以上r未満で、Mで割った余りがbである整数の個数を求める
 T count_by_remainder(T l, T r, T b, T M) {
@@ -20,5 +24,6 @@ T count_by_remainder(T l, T r, T b, T M) {
   return ans;
 }
 
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_COUNT_BY_REMAINDER_HPP

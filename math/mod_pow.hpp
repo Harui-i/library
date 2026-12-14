@@ -2,8 +2,12 @@
 #define HARUILIB_MATH_MOD_POW_HPP
 // https://harui-i.github.io/library/math/mod_pow.hpp.html
 
+#include <cassert>
+
+namespace haruilib {
+
 template <typename T>
-T mod_pow(T x, ll a, const T &p) {
+T mod_pow(T x, long long a, const T &p) {
   assert(a >= 0);
   T ret = 1;
   while(a > 0) {
@@ -19,4 +23,6 @@ T mod_pow(T x, ll a, const T &p) {
   return ret;
 }
 
-#endif // HARUI MOD_POW_HPP
+} // namespace haruilib
+
+#endif // HARUILIB_MATH_MOD_POW_HPP

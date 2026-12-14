@@ -1,7 +1,9 @@
 #define PROBLEM "http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=0560"
 
 #include "template/template.hpp"
-#include "dp/cumulative-sum-2d.hpp"
+#include "dp/cumulative_sum_2d.hpp"
+using namespace std;
+using namespace haruilib;
 
 int main () {
   int M, N; cin >> M >> N;

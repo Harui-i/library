@@ -1,7 +1,9 @@
 #define PROBLEM "https://onlinejudge.u-aizu.ac.jp/courses/library/3/DSL/all/DSL_1_B"
 
 #include "template/template.hpp"
-#include "structure/potentialized-union-find-tree.hpp"
+#include "structure/potentialized_union_find_tree.hpp"
+using namespace std;
+using namespace haruilib;
 
 ll op(ll a, ll b) {
   return a + b;

@@ -4,6 +4,8 @@
 
 #include <tuple>
 
+namespace haruilib {
+
 // g,x,y
 template<typename T>
 constexpr std::tuple<T, T, T> extendedGCD(T a, T b) {
@@ -24,4 +26,7 @@ constexpr std::tuple<T, T, T> extendedGCD(T a, T b) {
     }
     return {a, x0, y0};
 }
+
+} // namespace haruilib
+
 #endif // HARUILIB_MATH_EXTERNAL_GCD_HPP

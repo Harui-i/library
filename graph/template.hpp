@@ -4,6 +4,8 @@
 
 #include <vector>
 
+namespace haruilib {
+
 template <typename T>
 struct Edge {
   int from; int to;
@@ -56,5 +58,7 @@ struct Graph : std::vector<std::vector<Edge<T>>> {
   }
 
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_GRAPH_TEMPLATE_HPP

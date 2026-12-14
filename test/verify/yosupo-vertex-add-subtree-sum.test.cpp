@@ -136,6 +136,8 @@ template <class T> struct fenwick_tree {
 }  // namespace atcoder
 
 #include "graph/tree/heavy_light_decomposition.hpp"
+using namespace std;
+using namespace haruilib;
 
 int main() {
   ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);

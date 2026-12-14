@@ -4,6 +4,8 @@
 
 #include <algorithm>
 #include <vector>
+using namespace std;
+using namespace haruilib;
 
 ll composition(ll f, ll g) {
   return f + g;

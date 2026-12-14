@@ -3,6 +3,8 @@
 #include "template/template.hpp"
 #include "math/matrix/matrix.hpp"
 #include "math/modint.hpp"
+using namespace std;
+using namespace haruilib;
 using mint = modint998244353;
 
 int main() {

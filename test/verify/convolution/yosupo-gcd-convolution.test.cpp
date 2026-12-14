@@ -2,7 +2,9 @@
 
 #include "template/template.hpp"
 #include "math/modint.hpp"
-#include "convolution/multiple-zeta-moebius-transform.hpp"
+#include "convolution/multiple_zeta_moebius_transform.hpp"
+using namespace std;
+using namespace haruilib;
 
 using mint = modint998244353;
 

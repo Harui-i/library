@@ -5,6 +5,8 @@
 #include <cassert>
 #include <vector>
 
+namespace haruilib {
+
 template <class F, F (*composition)(F, F), F (*id)(), class T = int>
 struct rectangle_apply_point_get {
   rectangle_apply_point_get(T xl, T xr, T yl, T yr)
@@ -111,5 +113,7 @@ private:
   std::vector<XNode> xs;
   std::vector<YNode> ys;
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_STRUCTURE_RECTANGLE_APPLY_POINT_GET_HPP

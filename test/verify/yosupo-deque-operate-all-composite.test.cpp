@@ -2,8 +2,10 @@
 
 #include "template/template.hpp"
 #include "math/modint.hpp"
-#include "structure/slide-window-aggregation.hpp"
+#include "structure/slide_window_aggregation.hpp"
 #include "math/linear_function.hpp"
+using namespace std;
+using namespace haruilib;
 
 using mint = modint998244353;
 using LF = LinearFunction<mint>;
