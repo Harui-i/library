@@ -45,6 +45,7 @@ jobs:
         YUKICODER_TOKEN: ${{ secrets.YUKICODER_TOKEN }}
         GH_PAT: ${{ secrets.GH_PAT }}
       run: |
-        scripts/verify.sh all --jobs 20 --timeout 3600
-        # 速度テストは他のテストが終了してから直列で実行する。
+        # 速度テストは他のテストと並列にしないため先に直列で実行する。
+        # (main への push 時に oj-verify all が gh-pages ブランチへ切り替えたまま終了するため)
         scripts/verify.sh run --jobs 1 test/.benchmark/unittest-normal-distribution-speed.test.cpp
+        scripts/verify.sh all --jobs 20 --timeout 3600
