@@ -7,6 +7,8 @@
 #include <vector>
 #include "structure/fenwick_tree.hpp"
 
+namespace haruilib {
+
 template <class T, class W> struct offline_2dsum {
   struct Point {
     T x, y;
@@ -83,5 +85,7 @@ private:
   std::vector<Point> points;
   std::vector<Query> queries;
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_STRUCTURE_OFFLINE_2DSUM_HPP

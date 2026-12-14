@@ -4,8 +4,9 @@
 
 
 #include <algorithm>
-#include <vector>
 #include <queue>
+#include <utility>
+#include <vector>
 #include "graph/template.hpp"
 
 namespace haruilib {
@@ -19,7 +20,7 @@ namespace haruilib {
     int N = (int)graph.size();
 
     // first sweep
-    pair<T, int> farest1 = make_pair(T(0), 0);
+    pair<T, int> farest1 = std::make_pair(T(0), 0);
     {
       vector<T> dist(N, T(-1));
       dist[0] = T(0);
@@ -34,7 +35,7 @@ namespace haruilib {
             dist[e.to] = dist[front] + e.cost;
             que.push(e.to);
             if (farest1.first == -1 || farest1.first < dist[e.to]) {
-              farest1 = make_pair(dist[e.to], e.to);
+              farest1 = std::make_pair(dist[e.to], e.to);
             }
           }
         }
@@ -42,7 +43,7 @@ namespace haruilib {
     }
 
 
-    pair<T, int> farest2 = make_pair(T(0), farest1.second);
+    pair<T, int> farest2 = std::make_pair(T(0), farest1.second);
     // second sweep
     vector<int> prev(N, -1);
     {
@@ -64,7 +65,7 @@ namespace haruilib {
           }
 
           if (farest2.second == -1 || farest2.first < dist[e.to]) {
-            farest2 = make_pair(dist[e.to], e.to);
+            farest2 = std::make_pair(dist[e.to], e.to);
           }
         }
       }
@@ -78,10 +79,10 @@ namespace haruilib {
         now = prev[now];
       }
 
-      reverse(diameter_path.begin(), diameter_path.end());
+      std::reverse(diameter_path.begin(), diameter_path.end());
     }
 
-    return make_pair(diameter_path, farest2.first);
+    return std::make_pair(diameter_path, farest2.first);
   }
 
 } // namespace haruilib

@@ -10,6 +10,8 @@
 #include <random>
 #include "template/template.hpp"
 #include "random/normal.hpp"
+using namespace std;
+using namespace haruilib;
 
 void check_distribution(double mean, double sigma, uint64_t seed) {
   constexpr int n = 2000000;

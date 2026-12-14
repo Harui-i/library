@@ -13,6 +13,8 @@
 #include <utility>
 #include <vector>
 
+namespace haruilib {
+
 namespace decimal_big_integer_internal {
 
 template<int MOD, int G>
@@ -570,5 +572,7 @@ struct DecimalBigInteger {
     return os << v.to_string();
   }
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_DECIMAL_BIG_INTEGER_HPP

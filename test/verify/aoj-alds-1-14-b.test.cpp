@@ -3,7 +3,9 @@
 
 #include <string>
 
-#include "string/rolling-hash.hpp"
+#include "string/rolling_hash.hpp"
+using namespace std;
+using namespace haruilib;
 
 
 int main() {

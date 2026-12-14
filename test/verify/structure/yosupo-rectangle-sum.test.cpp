@@ -3,6 +3,8 @@
 #include "structure/offline_2dsum.hpp"
 
 #include <vector>
+using namespace std;
+using namespace haruilib;
 
 int main() {
   ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);

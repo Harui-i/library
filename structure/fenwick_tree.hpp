@@ -5,6 +5,8 @@
 #include <vector>
 #include <cassert>
 
+namespace haruilib {
+
 template <class T> struct FenwickTree {
   FenwickTree(): _n(0) {}
   explicit FenwickTree(int n): _n(n), data(n) {}
@@ -37,5 +39,7 @@ private:
     return ret;
   }
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_STRUCTURE_FENWICK_TREE_HPP

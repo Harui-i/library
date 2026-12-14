@@ -39,6 +39,9 @@ jobs:
         rustup override set nightly
 
 
+    - name: Check standalone header compilation
+      run: bash scripts/check_headers.sh
+
     - name: Run tests
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

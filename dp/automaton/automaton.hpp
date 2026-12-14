@@ -9,6 +9,8 @@
 #include <utility>
 #include <vector>
 
+namespace haruilib {
+
 template <typename Alphabet = int>
 struct Dfa {
   using alphabet_type = Alphabet;
@@ -231,4 +233,6 @@ public:
   }
 };
 
-#endif
+} // namespace haruilib
+
+#endif // HARUILIB_DP_AUTOMATON_AUTOMATON_HPP

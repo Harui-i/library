@@ -2,10 +2,12 @@
 
 #include "template/template.hpp"
 #include "math/modint.hpp"
-#include "formal-power-series/formal-power-series.hpp"
-#include "formal-power-series/fps-998.hpp"
+#include "formal_power_series/formal_power_series.hpp"
+#include "formal_power_series/fps_998.hpp"
 
-#include "formal-power-series/fiduccia.hpp"
+#include "formal_power_series/fiduccia.hpp"
+using namespace std;
+using namespace haruilib;
 
 using mint = modint998244353;
 

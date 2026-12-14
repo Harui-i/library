@@ -5,6 +5,8 @@
 #include "template/template.hpp"
 #include "random/normal.hpp"
 #include "debug.hpp"
+using namespace std;
+using namespace haruilib;
 
 void test() {
   random_device seed_gen;

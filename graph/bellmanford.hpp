@@ -9,6 +9,8 @@
 
 #include "graph/template.hpp"
 
+namespace haruilib {
+
 // 完全にパクリました
 // https://ei1333.github.io/library/graph/shortest-path/bellman-ford.hpp
 template <typename T> 
@@ -53,5 +55,7 @@ std::vector<T> bellman_ford(const std::vector<Edge<T>>& edges, int N, int start)
 
   return dist;
 }
+
+} // namespace haruilib
 
 #endif // HARUILIB_GRAPH_BELLMANFORD_HPP

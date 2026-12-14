@@ -318,4 +318,4 @@ struct GeneralWeightedMatching {
 
 } // namespace haruilib
 
-#endif
+#endif // HARUILIB_GRAPH_GENERAL_WEIGHTED_MATCHING_HPP

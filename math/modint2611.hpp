@@ -2,8 +2,11 @@
 #define HARUILIB_MATH_MODINT2611_HPP
 // https://harui-i.github.io/library/math/modint2611.hpp.html
 
-#include <random>
 #include <chrono>
+#include <cstdint>
+#include <random>
+
+namespace haruilib {
 /*
 法が2^61 - 1のmodint
 cf: https://qiita.com/keymoon/items/11fac5627672a6d6a9f6
@@ -84,12 +87,14 @@ struct modint2611 {
   }
 
   static inline modint2611 generate_base() {
-    mt19937_64 mt(chrono::steady_clock::now().time_since_epoch().count());
-    uniform_int_distribution< uint64_t > rand(1, mod - 1);
+    std::mt19937_64 mt(std::chrono::steady_clock::now().time_since_epoch().count());
+    std::uniform_int_distribution<uint64_t> rand(1, mod - 1);
 
     return modint2611(rand(mt));
   }
 
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_MODINT2611_HPP

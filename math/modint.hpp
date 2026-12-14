@@ -3,8 +3,12 @@
 // https://harui-i.github.io/library/math/modint.hpp.html
 
 #include "math/external_gcd.hpp"
-#include <type_traits>
 #include <cassert>
+#include <iostream>
+#include <tuple>
+#include <type_traits>
+
+namespace haruilib {
 
 long long mod_pow_ll(long long x, long long n, long long mod) {
     long long ret = 1;
@@ -197,5 +201,7 @@ using modint = static_modint<mod>;
 using doublemodint = static_modint<59, double>;
 using modint998244353 = modint<998244353>;
 using modint1000000007 = modint<1000000007>;
+
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_MODINT_HPP

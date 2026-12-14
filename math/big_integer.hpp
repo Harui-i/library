@@ -13,6 +13,8 @@
 #include <utility>
 #include <vector>
 
+namespace haruilib {
+
 namespace big_integer_internal {
 
 using ll = long long;
@@ -589,5 +591,7 @@ struct BigInteger {
     return os << v.to_string();
   }
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_BIG_INTEGER_HPP

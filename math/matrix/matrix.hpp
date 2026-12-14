@@ -2,7 +2,11 @@
 #define HARUILIB_MATH_MATRIX_MATRIX_HPP
 // https://harui-i.github.io/library/math/matrix/matrix.hpp.html
 
+#include <cassert>
+#include <utility>
 #include <vector>
+
+namespace haruilib {
 
 template <class T>
 struct Matrix{
@@ -44,7 +48,7 @@ public:
     return ret;
   }
 
-  vector<T>& operator[](int i) {
+  std::vector<T>& operator[](int i) {
     assert(i < N);
     return vec[i];
   }
@@ -59,8 +63,8 @@ public:
   }
 
   // サイズを返す。N,Mをconstにしたいけどconstにすると*=や^=が面倒になるため、N,Mを非constのprivateにすることでなんとかする。
-  pair<int,int> size() const {
-    return make_pair(N, M);
+  std::pair<int, int> size() const {
+    return std::make_pair(N, M);
   }
 
   // 逆行列を返す。なければ0*0行列を返す(これはGifted infantsのマネだが、0*0を返す嬉しさはいまいちわかっていない。変えるかも。)
@@ -137,7 +141,7 @@ int sweep(int var) {
     }
 
     if (pivot == -1) continue;
-    swap(vec[pivot], vec[rank]); // 行swapによってpivotが0,1,2,...,rank-1行目にあるようにする
+    std::swap(vec[pivot], vec[rank]); // 行swapによってpivotが0,1,2,...,rank-1行目にあるようにする
 
     T inv = T(1) / vec[rank][col];
     // pivotの行の先頭が1になるように行を定数倍して揃える
@@ -162,5 +166,7 @@ int sweep(int var) {
 
 
 };
+
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_MATRIX_MATRIX_HPP

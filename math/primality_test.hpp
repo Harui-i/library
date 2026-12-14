@@ -3,6 +3,9 @@
 // https://harui-i.github.io/library/math/primality_test.hpp.html
 
 #include <cstdint>
+#include <initializer_list>
+
+namespace haruilib {
 
 namespace primality_test_internal {
 
@@ -52,5 +55,7 @@ inline bool is_prime(unsigned long long n) {
   }
   return true;
 }
+
+} // namespace haruilib
 
 #endif // HARUILIB_MATH_PRIMALITY_TEST_HPP

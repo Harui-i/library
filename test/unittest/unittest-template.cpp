@@ -1,6 +1,9 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 
+#include <random>
 #include "template/template.hpp"
+using namespace std;
+using namespace haruilib;
 
 void test() {
   random_device seed_gen;

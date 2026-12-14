@@ -2,6 +2,7 @@
 #define LOCAL
 
 #include "debug.hpp"
+#include "structure/triple.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -39,7 +40,10 @@ int main() {
   assert(values.front().first == 0 && values.back().second == 2);
 
   std::ostringstream output;
-  output << std::vector{triple{1, std::pair{2, 3}, std::vector{4, 5}}};
+  {
+    using haruilib::debug_detail::operator<<;
+    output << std::vector{triple{1, std::pair{2, 3}, std::vector{4, 5}}};
+  }
   assert(output.str() == "[(1, (2, 3), [4, 5])]");
   dbg(value);
 

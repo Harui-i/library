@@ -1,7 +1,9 @@
 #define PROBLEM "https://onlinejudge.u-aizu.ac.jp/courses/library/7/DPL/all/DPL_3_C"
 
 #include "template/template.hpp"
-#include "dp/largest-rectangle-in-a-histogram.hpp"
+#include "dp/largest_rectangle_in_a_histogram.hpp"
+using namespace std;
+using namespace haruilib;
 
 int main() {
   int N; cin >> N;

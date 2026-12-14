@@ -4,8 +4,10 @@
 #include "math/modint.hpp"
 #include <random>
 
-#include "convolution/multiple-zeta-moebius-transform.hpp"
-#include "convolution/divisor-zeta-moebius-transform.hpp"
+#include "convolution/multiple_zeta_moebius_transform.hpp"
+#include "convolution/divisor_zeta_moebius_transform.hpp"
+using namespace std;
+using namespace haruilib;
 
 using mint = modint998244353;
 

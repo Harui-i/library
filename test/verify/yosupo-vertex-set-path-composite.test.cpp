@@ -153,6 +153,8 @@ template <class S, S (*op)(S, S), S (*e)()> struct segtree {
 #include "math/linear_function.hpp"
 #include "math/modint.hpp"
 #include "graph/tree/heavy_light_decomposition.hpp"
+using namespace std;
+using namespace haruilib;
 
 using mint = modint998244353;
 using LF = LinearFunction<mint>;
