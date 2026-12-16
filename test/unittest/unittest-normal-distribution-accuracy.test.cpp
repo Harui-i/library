@@ -18,8 +18,7 @@ void check_distribution(double mean, double sigma, uint64_t seed) {
   constexpr std::array thresholds{-4.0, -3.6541528853, -3.0, -2.0, -1.0,
                                    0.0, 1.0, 2.0, 3.0, 3.6541528853, 4.0};
   std::array<int, thresholds.size()> counts{};
-  haruilib::NormalDistribution normal(mean, sigma);
-  normal.rng.seed(seed);
+  haruilib::NormalDistribution normal(mean, sigma, seed);
   double sum = 0.0, sum_sq = 0.0;
 
   for (int i = 0; i < n; ++i) {
@@ -46,7 +45,23 @@ void check_distribution(double mean, double sigma, uint64_t seed) {
   }
 }
 
+void check_seed_constructor() {
+  haruilib::NormalDistribution default_seeded(0.0, 1.0);
+  haruilib::NormalDistribution explicit_58(0.0, 1.0, 58);
+  haruilib::NormalDistribution different_seed(0.0, 1.0, 12345);
+  bool differs = false;
+  for (int i = 0; i < 16; ++i) {
+    double a = default_seeded.sample();
+    double b = explicit_58.sample();
+    double c = different_seed.sample();
+    assert(a == b);
+    if (a != c) differs = true;
+  }
+  assert(differs);
+}
+
 int main() {
+  check_seed_constructor();
   check_distribution(0.0, 1.0, 58);
   check_distribution(1.0, 2.0, 12345);
 

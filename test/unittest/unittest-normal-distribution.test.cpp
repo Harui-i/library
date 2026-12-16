@@ -21,7 +21,9 @@ void test() {
 
   for (int i=haruilib::AREA_N-1; i>=0; i--) {
     dbg(i);
-    dbg(haruilib::xs[i]);
+    dbg(haruilib::ziggurat_tables.ks[i]);
+    dbg(haruilib::ziggurat_tables.ws[i]);
+    dbg(haruilib::ziggurat_tables.fs[i]);
   }
 
   double avg = 0.0;
