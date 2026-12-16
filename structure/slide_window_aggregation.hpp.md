@@ -77,8 +77,8 @@ data:
   timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/verify/yosupo-queue-operate-all-composite.test.cpp
   - test/verify/yosupo-deque-operate-all-composite.test.cpp
+  - test/verify/yosupo-queue-operate-all-composite.test.cpp
 documentation_of: structure/slide_window_aggregation.hpp
 layout: document
 title: Foldable Deque(Slide Window Aggregation)

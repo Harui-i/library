@@ -67,58 +67,73 @@ data:
     \ i=AREA_N-2; i>=1; i--) {\n    double x_i_succ = xs[i+1];\n    double y_i = f(x_i_succ)\
     \ + AREA_V / x_i_succ;\n    assert(y_i < 1.0);\n    double x_i = finv(y_i);\n\
     \    assert(x_i < x_i_succ);\n    xs[i] = x_i;\n  }\n  xs[0] = 0.0;\n  return\
-    \ xs;\n}\n\nconstexpr std::array<double,AREA_N> xs = make_x();\n\n// \u5E73\u5747\
-    mu, \u6A19\u6E96\u504F\u5DEE\u03C3\u306E\u6B63\u898F\u5206\u5E03\u3092\u751F\u6210\
+    \ xs;\n}\n\n// [0,1)\u306B\u30B9\u30B1\u30FC\u30EB\u3059\u308B\u969B\u306E\u6709\
+    \u52B9\u30D3\u30C3\u30C8\u6570\n// double\u306F[0,2^53)\u306E\u6574\u6570\u306F\
+    \u6B63\u78BA\u306B\u8868\u305B\u308B\u304C\u305D\u308C\u3088\u308A\u5927\u304D\
+    \u3044\u3068\u533A\u5225\u3067\u304D\u306A\u3044\u3053\u3068\u304C\u3042\u308B\
+    \u306E\u3067\nconstexpr int AVAILABLE_BITS = 64 - AREA_N_BITS - 1;\nconstexpr\
+    \ int UNIFORM_BITS = std::min(AVAILABLE_BITS, 53);\n\nstruct ZigguratTables {\n\
+    \  std::array<double, AREA_N> fs{};\n  std::array<double, AREA_N> ws{};\n  std::array<uint64_t,\
+    \ AREA_N> ks{};\n};\n\n// Ziggurat\u6CD5\u306E\u30C6\u30FC\u30D6\u30EB(f, w, k)\u3092\
+    \u30B3\u30F3\u30D1\u30A4\u30EB\u6642\u306B\u524D\u8A08\u7B97\u3059\u308B\n// xs\u81EA\
+    \u4F53\u306F\u5B9F\u884C\u6642\u306B\u4E0D\u8981\u306A\u305F\u3081\u3001\u69CB\
+    \u7BC9\u6642\u306E\u307F\u7528\u3044\u308B\nconstexpr ZigguratTables make_tables()\
+    \ {\n  std::array<double, AREA_N> xs = make_x();\n  ZigguratTables tables{};\n\
+    \  constexpr double uniform_scale = double(uint64_t{1} << UNIFORM_BITS);\n  constexpr\
+    \ double inv_uniform_scale = 1.0 / uniform_scale;\n\n  for (int i = 0; i < AREA_N;\
+    \ i++) {\n    tables.fs[i] = f(xs[i]);\n  }\n  for (int i = 0; i < AREA_N - 1;\
+    \ i++) {\n    tables.ws[i] = xs[i + 1] * inv_uniform_scale;\n  }\n  tables.ws[AREA_N\
+    \ - 1] = (AREA_V / tables.fs[AREA_N - 1]) * inv_uniform_scale;\n\n  tables.ks[0]\
+    \ = 0;\n  for (int i = 1; i < AREA_N - 1; i++) {\n    tables.ks[i] = static_cast<uint64_t>((xs[i]\
+    \ / xs[i + 1]) * uniform_scale);\n  }\n  tables.ks[AREA_N - 1] = static_cast<uint64_t>((AREA_R\
+    \ * tables.fs[AREA_N - 1] / AREA_V) * uniform_scale);\n  return tables;\n}\n\n\
+    constexpr ZigguratTables ziggurat_tables = make_tables();\n\n// \u5E73\u5747mu,\
+    \ \u6A19\u6E96\u504F\u5DEE\u03C3\u306E\u6B63\u898F\u5206\u5E03\u3092\u751F\u6210\
     \u3059\u308B\u4E71\u6570\u751F\u6210\u5668\nstruct NormalDistribution {\n  double\
     \ mu, sigma;\n  std::mt19937_64 rng;\n  NormalDistribution(double _mu, double\
-    \ _sigma) : mu(_mu), sigma(_sigma), rng(58) {\n    // respect rng_58\n  }\n\n\
-    \  // \u5E73\u5747mu, \u6A19\u6E96\u504F\u5DEE\u03C3\u306E\u6B63\u898F\u5206\u5E03\
-    \u3092\u30B5\u30F3\u30D7\u30EB\u3059\u308B\n  double sample() {\n    while (true)\
-    \ {\n      std::optional<double> res = try_sample();\n      if (res == std::nullopt)\
-    \ continue;\n      else return res.value() * sigma + mu;\n    }\n  }\n\nprivate:\n\
-    \  std::optional<double> try_sample() {\n    uint64_t u = rng();\n    // 64\u30D3\
-    \u30C3\u30C8\u306E\u3046\u3061\u3001\n    // [0, AREA_N_BITS): \u9818\u57DF\u9078\
-    \u629E\u306B\u4F7F\u3046\n    // [AREA_N_BITS, AREA_N_BITS + 1): \u7B26\u53F7\u9078\
-    \u629E\u306B\u4F7F\u3046\n    // [AREA_N_BITS+1, 64-AREA_N_BITS-1): \u4E71\u6570\
-    \u306E\u7D76\u5BFE\u5024\u306B\u4F7F\u3046\n    int i = u & ( (1 << AREA_N_BITS)\
-    \ - 1);\n    assert(0 <= i && i < AREA_N);\n    int is_neg = 1 & (u>>AREA_N_BITS);\
-    \ // 0\u306A\u3089\u6B63, 0\u3067\u306A\u3044\u306A\u3089\u8CA0\u3092\u8868\u3059\
-    \n\n    // [0,1)\u306B\u30B9\u30B1\u30FC\u30EB\u3059\u308B\n    // double\u306F\
-    [0,2^53)\u306E\u6574\u6570\u306F\u6B63\u78BA\u306B\u8868\u305B\u308B\u304C\u305D\
-    \u308C\u3088\u308A\u5927\u304D\u3044\u3068\u533A\u5225\u3067\u304D\u306A\u3044\
-    \u3053\u3068\u304C\u3042\u308B\u306E\u3067\n    constexpr int available_bits =\
-    \ 64 - AREA_N_BITS - 1;\n    constexpr int uniform_bits = std::min(available_bits,\
-    \ 53);\n    double u_1 = double(u>>(64-uniform_bits)) / double(uint64_t{1} <<\
-    \ uniform_bits);\n    assert(0 <=u_1 && u_1 < 1.0);\n    double u_abs = (i < AREA_N\
-    \ - 1 ? xs[i+1] : AREA_V / f(AREA_R)) * u_1; \n\n    // quick accept\n    if (u_abs\
-    \ < xs[i]) return is_neg == 0 ? u_abs : -u_abs;\n\n    \n    if (i != AREA_N -1)\
-    \ {\n      double u2 = double(rng()) / double(std::mt19937_64::max());\n     \
-    \ //\u3000\u63A1\u629E\n      if (u2 * (f(xs[i]) - f(xs[i+1])) <= f(u_abs) - f(xs[i+1]))\
-    \ {\n        return is_neg == 0 ? u_abs : -u_abs;\n      }\n      // \u68C4\u5374\
-    \n      else {\n        return std::nullopt;\n      }\n    }\n    else {\n   \
-    \   //\u88FE\u304B\u3089\u306E\u4E71\u6570\u751F\u6210\n      // x >= AREA_R\u306E\
-    \u7BC4\u56F2\u306E\u5F62\u306E\u5206\u5E03\u304B\u3089\u30B5\u30F3\u30D7\u30EB\
-    \u3059\u308B\n      double res_abs = sample_tail();\n      // \u88FE\u304B\u3089\
-    \u306E\u5206\u5E03\u751F\u6210\u3067\u3082\u3061\u3083\uFF5E\u3093\u3068\u7B26\
-    \u53F7\u3092\u5408\u308F\u305B\u308B\n      return is_neg == 0 ? res_abs : -res_abs;\n\
-    \    }\n    assert(false);\n  }\n\n  // x >= AREA_R\u306B\u3064\u3044\u3066\u3001\
-    exp(-x^2/2)\u306E\u5F62\u3092\u3057\u305F\u5206\u5E03\u304B\u3089\u30B5\u30F3\u30D7\
-    \u30EA\u30F3\u30B0\u3059\u308B\n  double sample_tail() {\n    while (true) {\n\
-    \      std::optional<double> res = try_sample_tail();\n      if (res == std::nullopt)\
-    \ continue;\n      else return res.value();\n    }\n    assert(false);\n  }\n\n\
-    \  // x>= AREA_R\u306E\u5206\u5E03\u3092\u30B5\u30F3\u30D7\u30EB\u3059\u308B\u3000\
-    \u68C4\u5374\u63A1\u629E\n  std::optional<double> try_sample_tail() {\n    double\
-    \ u1 = double(rng()) / double(std::mt19937_64::max());\n    double u2 = double(rng())\
-    \ / double(std::mt19937_64::max());\n    double x = std::sqrt(AREA_R*AREA_R -\
-    \ 2.0 * std::log(1 - u1));\n\n    if (x * u2 <= AREA_R) return x;\n    else return\
-    \ std::nullopt;\n  }\n  \n\n};\n\n} // namespace haruilib\n \n\n#line 1 \"debug.hpp\"\
-    \n\n\n// https://harui-i.github.io/library/debug.hpp.html\n\n#line 7 \"debug.hpp\"\
-    \n#include <iterator>\n#include <set>\n#include <utility>\n#include <vector>\n\
-    \nnamespace haruilib {\n\ntemplate <class T, class U, class V>\nstruct triple;\n\
-    \nnamespace debug_detail {\n\ntemplate <typename T, typename U>\nstd::ostream&\
-    \ operator<<(std::ostream& os, const std::pair<T, U>& p);\n\ntemplate <typename\
-    \ T>\nstd::ostream& operator<<(std::ostream& os, const std::vector<T>& vec);\n\
-    \ntemplate <typename T, std::size_t N>\nstd::ostream& operator<<(std::ostream&\
+    \ _sigma, uint64_t seed = 58) : mu(_mu), sigma(_sigma), rng(seed) {\n    // respect\
+    \ rng_58\n  }\n\n  // \u5E73\u5747mu, \u6A19\u6E96\u504F\u5DEE\u03C3\u306E\u6B63\
+    \u898F\u5206\u5E03\u3092\u30B5\u30F3\u30D7\u30EB\u3059\u308B\n  double sample()\
+    \ {\n    while (true) {\n      std::optional<double> res = try_sample();\n   \
+    \   if (res == std::nullopt) continue;\n      else return res.value() * sigma\
+    \ + mu;\n    }\n  }\n\nprivate:\n  std::optional<double> try_sample() {\n    uint64_t\
+    \ u = rng();\n    // 64\u30D3\u30C3\u30C8\u306E\u3046\u3061\u3001\n    // [0,\
+    \ AREA_N_BITS): \u9818\u57DF\u9078\u629E\u306B\u4F7F\u3046\n    // [AREA_N_BITS,\
+    \ AREA_N_BITS + 1): \u7B26\u53F7\u9078\u629E\u306B\u4F7F\u3046\n    // \u4E0A\u4F4D\
+    UNIFORM_BITS\u30D3\u30C3\u30C8: \u4E71\u6570\u306E\u7D76\u5BFE\u5024\u306B\u4F7F\
+    \u3046\n    int i = u & ((1 << AREA_N_BITS) - 1);\n    assert(0 <= i && i < AREA_N);\n\
+    \    int is_neg = 1 & (u >> AREA_N_BITS); // 0\u306A\u3089\u6B63, 0\u3067\u306A\
+    \u3044\u306A\u3089\u8CA0\u3092\u8868\u3059\n    uint64_t u_int = u >> (64 - UNIFORM_BITS);\n\
+    \n    // quick accept\n    if (u_int < ziggurat_tables.ks[i]) {\n      double\
+    \ u_abs = double(u_int) * ziggurat_tables.ws[i];\n      return is_neg == 0 ? u_abs\
+    \ : -u_abs;\n    }\n\n    if (i != AREA_N - 1) {\n      double u_abs = double(u_int)\
+    \ * ziggurat_tables.ws[i];\n      double u2 = double(rng()) / double(std::mt19937_64::max());\n\
+    \      // \u63A1\u629E\n      if (u2 * (ziggurat_tables.fs[i] - ziggurat_tables.fs[i\
+    \ + 1]) <= f(u_abs) - ziggurat_tables.fs[i + 1]) {\n        return is_neg == 0\
+    \ ? u_abs : -u_abs;\n      }\n      // \u68C4\u5374\n      else {\n        return\
+    \ std::nullopt;\n      }\n    }\n    else {\n      // \u88FE\u304B\u3089\u306E\
+    \u4E71\u6570\u751F\u6210\n      // x >= AREA_R\u306E\u7BC4\u56F2\u306E\u5F62\u306E\
+    \u5206\u5E03\u304B\u3089\u30B5\u30F3\u30D7\u30EB\u3059\u308B\n      double res_abs\
+    \ = sample_tail();\n      // \u88FE\u304B\u3089\u306E\u5206\u5E03\u751F\u6210\u3067\
+    \u3082\u3061\u3083\uFF5E\u3093\u3068\u7B26\u53F7\u3092\u5408\u308F\u305B\u308B\
+    \n      return is_neg == 0 ? res_abs : -res_abs;\n    }\n    assert(false);\n\
+    \  }\n\n  // x >= AREA_R\u306B\u3064\u3044\u3066\u3001exp(-x^2/2)\u306E\u5F62\u3092\
+    \u3057\u305F\u5206\u5E03\u304B\u3089\u30B5\u30F3\u30D7\u30EA\u30F3\u30B0\u3059\
+    \u308B\n  double sample_tail() {\n    while (true) {\n      std::optional<double>\
+    \ res = try_sample_tail();\n      if (res == std::nullopt) continue;\n      else\
+    \ return res.value();\n    }\n    assert(false);\n  }\n\n  // x>= AREA_R\u306E\
+    \u5206\u5E03\u3092\u30B5\u30F3\u30D7\u30EB\u3059\u308B\u3000\u68C4\u5374\u63A1\
+    \u629E\n  std::optional<double> try_sample_tail() {\n    double u1 = double(rng())\
+    \ / double(std::mt19937_64::max());\n    double u2 = double(rng()) / double(std::mt19937_64::max());\n\
+    \    double x = std::sqrt(AREA_R*AREA_R - 2.0 * std::log(1 - u1));\n\n    if (x\
+    \ * u2 <= AREA_R) return x;\n    else return std::nullopt;\n  }\n  \n\n};\n\n\
+    } // namespace haruilib\n \n\n#line 1 \"debug.hpp\"\n\n\n// https://harui-i.github.io/library/debug.hpp.html\n\
+    \n#line 7 \"debug.hpp\"\n#include <iterator>\n#include <set>\n#include <utility>\n\
+    #include <vector>\n\nnamespace haruilib {\n\ntemplate <class T, class U, class\
+    \ V>\nstruct triple;\n\nnamespace debug_detail {\n\ntemplate <typename T, typename\
+    \ U>\nstd::ostream& operator<<(std::ostream& os, const std::pair<T, U>& p);\n\n\
+    template <typename T>\nstd::ostream& operator<<(std::ostream& os, const std::vector<T>&\
+    \ vec);\n\ntemplate <typename T, std::size_t N>\nstd::ostream& operator<<(std::ostream&\
     \ os, const std::array<T, N>& arr);\n\ntemplate <typename T>\nstd::ostream& operator<<(std::ostream&\
     \ os, const std::set<T>& st);\n\ntemplate <typename T, typename U>\nstd::ostream&\
     \ operator<<(std::ostream& os, const std::pair<T, U>& p) {\n  os << '(' << p.first\
@@ -144,14 +159,15 @@ data:
     \ seed_gen;\n  mt19937 rng(seed_gen());\n\n  // \u3053\u3053\u306B\u30C6\u30B9\
     \u30C8\u3092\u66F8\u304F\n  haruilib::NormalDistribution nd(1.0, 2.0);\n\n  dbg(haruilib::AREA_N);\n\
     \  dbg(haruilib::AREA_R);\n  dbg(haruilib::AREA_V);\n\n  for (int i=haruilib::AREA_N-1;\
-    \ i>=0; i--) {\n    dbg(i);\n    dbg(haruilib::xs[i]);\n  }\n\n  double avg =\
-    \ 0.0;\n  double sq_avg = 0.0;\n  const int N = 1e6;\n  double eps = 1.0/sqrt(N)\
-    \ * 10.0;\n  for (int i=0;i<N;i++) {\n    double x = nd.sample();\n    avg+= x/N;\n\
-    \    sq_avg += x*x/N;\n  }\n  \n  dbg(avg);// 1\u304F\u3089\u3044\n  double var\
-    \ = sq_avg - avg * avg;\n  dbg(var); // 4\u304F\u3089\u3044\n  dbg(eps);\n  //WRONG:\
-    \ \u6A19\u672C\u5E73\u5747\u306E\u8A31\u5BB9\u8AA4\u5DEE\u304C\u5C0F\u3055\u3059\
-    \u304E\u3001\u6B63\u3057\u3044\u4E71\u6570\u751F\u6210\u3067\u3082\u5931\u6557\
-    \u3057\u3084\u3059\u3044\u3002\n  assert(abs(avg-1.0) < eps);\n  assert(abs(var-4.0)\
+    \ i>=0; i--) {\n    dbg(i);\n    dbg(haruilib::ziggurat_tables.ks[i]);\n    dbg(haruilib::ziggurat_tables.ws[i]);\n\
+    \    dbg(haruilib::ziggurat_tables.fs[i]);\n  }\n\n  double avg = 0.0;\n  double\
+    \ sq_avg = 0.0;\n  const int N = 1e6;\n  double eps = 1.0/sqrt(N) * 10.0;\n  for\
+    \ (int i=0;i<N;i++) {\n    double x = nd.sample();\n    avg+= x/N;\n    sq_avg\
+    \ += x*x/N;\n  }\n  \n  dbg(avg);// 1\u304F\u3089\u3044\n  double var = sq_avg\
+    \ - avg * avg;\n  dbg(var); // 4\u304F\u3089\u3044\n  dbg(eps);\n  //WRONG: \u6A19\
+    \u672C\u5E73\u5747\u306E\u8A31\u5BB9\u8AA4\u5DEE\u304C\u5C0F\u3055\u3059\u304E\
+    \u3001\u6B63\u3057\u3044\u4E71\u6570\u751F\u6210\u3067\u3082\u5931\u6557\u3057\
+    \u3084\u3059\u3044\u3002\n  assert(abs(avg-1.0) < eps);\n  assert(abs(var-4.0)\
     \ < eps);\n  dbg(\"[unittest-normal-distribution.cpp] test has ended\");\n  return;\n\
     }\n\nint main() {\n  ios::sync_with_stdio(0);\n  cin.tie(0);\n  cout.tie(0);\n\
     \  test();\n  int A, B;\n  cin >> A >> B;\n  cout << A + B << endl;\n}\n"
@@ -161,7 +177,8 @@ data:
     void test() {\n  random_device seed_gen;\n  mt19937 rng(seed_gen());\n\n  // \u3053\
     \u3053\u306B\u30C6\u30B9\u30C8\u3092\u66F8\u304F\n  haruilib::NormalDistribution\
     \ nd(1.0, 2.0);\n\n  dbg(haruilib::AREA_N);\n  dbg(haruilib::AREA_R);\n  dbg(haruilib::AREA_V);\n\
-    \n  for (int i=haruilib::AREA_N-1; i>=0; i--) {\n    dbg(i);\n    dbg(haruilib::xs[i]);\n\
+    \n  for (int i=haruilib::AREA_N-1; i>=0; i--) {\n    dbg(i);\n    dbg(haruilib::ziggurat_tables.ks[i]);\n\
+    \    dbg(haruilib::ziggurat_tables.ws[i]);\n    dbg(haruilib::ziggurat_tables.fs[i]);\n\
     \  }\n\n  double avg = 0.0;\n  double sq_avg = 0.0;\n  const int N = 1e6;\n  double\
     \ eps = 1.0/sqrt(N) * 10.0;\n  for (int i=0;i<N;i++) {\n    double x = nd.sample();\n\
     \    avg+= x/N;\n    sq_avg += x*x/N;\n  }\n  \n  dbg(avg);// 1\u304F\u3089\u3044\
@@ -179,7 +196,7 @@ data:
   isVerificationFile: true
   path: test/unittest/unittest-normal-distribution.test.cpp
   requiredBy: []
-  timestamp: '2026-12-14 15:45:06+09:00'
+  timestamp: '2026-12-16 16:44:48+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/unittest-normal-distribution.test.cpp

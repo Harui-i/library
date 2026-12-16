@@ -50,9 +50,9 @@ data:
   timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/verify/yosupo-vertex-add-path-sum.test.cpp
-  - test/verify/structure/yosupo-rectangle-sum.test.cpp
   - test/verify/yosupo-point-add-range-sum.test.cpp
+  - test/verify/structure/yosupo-rectangle-sum.test.cpp
+  - test/verify/yosupo-vertex-add-path-sum.test.cpp
 documentation_of: structure/fenwick_tree.hpp
 layout: document
 redirect_from:

@@ -254,8 +254,8 @@ data:
   timestamp: '2026-12-14 15:45:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/verify/yosupo-general-weighted-matching.test.cpp
   - test/verify/yosupo-general_matching.test.cpp
+  - test/verify/yosupo-general-weighted-matching.test.cpp
 documentation_of: graph/general_weighted_matching.hpp
 layout: document
 title: General Weighted Matching
